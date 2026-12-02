@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Equipo de IA de Interlanguage · Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#16294A; --ink:#15233B; --ink-soft:#5A6577; --ivory:#FAF8F2; --stone:#F0ECE2; --mist:#EEF2F6;
+    --forest:#2E5E4C; --forest-soft:#E5EFE9; --accent:#7A2334; --accent-soft:#F4E6E8; --white:#fff; --line:#E2DDD0;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--ivory);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif}
+  h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;color:var(--navy);line-height:1.2;margin:0}
+  h1{font-size:clamp(1.7rem,4vw,2.5rem)}
+  h2{font-size:clamp(1.4rem,3vw,1.9rem);margin-bottom:.4rem}
+  h3{font-size:1.15rem;margin:1.6rem 0 .5rem}
+  p{margin:.5rem 0 1rem}
+  a{color:var(--forest)}
+  code{font-family:ui-monospace,Menlo,monospace;font-size:.88em;background:var(--stone);padding:.1em .35em;border-radius:4px}
+  header.top{background:var(--navy);color:#fff;padding:28px 20px 22px}
+  header.top .wrap{max-width:1040px;margin:0 auto}
+  header.top h1{color:#fff}
+  header.top p{color:#D5DCE8;margin:.5rem 0 0;max-width:720px}
+  .jump{margin-top:.6rem;border:0;border-radius:8px;background:#fff;color:var(--accent);font:700 .9rem "Plus Jakarta Sans",sans-serif;padding:9px 14px;cursor:pointer}
+  nav.tabs{position:sticky;top:0;z-index:5;background:var(--white);border-bottom:1px solid var(--line)}
+  nav.tabs .wrap{max-width:1040px;margin:0 auto;display:flex;gap:4px;overflow-x:auto;padding:0 12px;scrollbar-width:thin}
+  @media (min-width:900px){nav.tabs .wrap{flex-wrap:wrap;overflow:visible;justify-content:flex-start}}
+  nav.tabs button{flex:0 0 auto;border:0;background:none;font:600 .92rem "Plus Jakarta Sans",sans-serif;color:var(--ink-soft);padding:14px 12px;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
+  nav.tabs button:hover{color:var(--navy)}
+  nav.tabs button[aria-selected="true"]{color:var(--navy);border-bottom-color:var(--accent)}
+  nav.tabs button.start{color:var(--accent)}
+  main{max-width:1040px;margin:0 auto;padding:28px 20px 80px}
+  section[role="tabpanel"]{display:none}
+  section[role="tabpanel"].on{display:block}
+  .lead{font-size:1.08rem;color:var(--ink);max-width:760px}
+  .muted{color:var(--ink-soft)}
+  .grid{display:grid;gap:14px}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+  .card{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:18px 18px 8px}
+  .card h3{margin-top:0}
+  .card.navy{background:var(--navy);border-color:var(--navy);color:#E8EDF5}
+  .card.navy h3{color:#fff}
+  .card.forest{background:var(--forest-soft);border-color:#CFE0D6}
+  .card.accent{background:var(--accent-soft);border-color:#E9CDD2}
+  .tag{display:inline-block;font:700 .72rem/1 "Plus Jakarta Sans",sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:5px 8px;border-radius:999px;background:var(--stone);color:var(--ink-soft);margin-bottom:8px}
+  .tag.go{background:var(--forest);color:#fff}
+  .tag.next{background:var(--navy);color:#fff}
+  .tag.wait{background:var(--stone);color:var(--ink-soft)}
+  .tag.red{background:var(--accent);color:#fff}
+  ul,ol{padding-left:1.2rem;margin:.4rem 0 1rem}
+  li{margin:.25rem 0}
+  table{width:100%;border-collapse:collapse;background:var(--white);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:.94rem}
+  th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+  th{background:var(--stone);color:var(--navy);font-weight:700}
+  tr:last-child td{border-bottom:0}
+  .table-scroll{overflow-x:auto;margin:.6rem 0 1.2rem}
+  .table-scroll table{min-width:640px}
+  .callout{border-left:4px solid var(--accent);background:var(--white);padding:14px 16px;border-radius:0 10px 10px 0;margin:1rem 0}
+  .callout.green{border-left-color:var(--forest)}
+  /* mapa del equipo */
+  .map{display:grid;gap:12px;margin:1rem 0 1.4rem}
+  .map .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+  .node{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-width:200px;flex:1 1 200px;max-width:320px}
+  .node b{display:block;color:var(--navy);font-family:Fraunces,serif;font-size:1.05rem}
+  .node span{font-size:.88rem;color:var(--ink-soft)}
+  .node.you{background:var(--navy);border-color:var(--navy)} .node.you b{color:#fff} .node.you span{color:#D5DCE8}
+  .node.coord{background:var(--accent-soft);border-color:#E9CDD2}
+  .node.rev{background:var(--forest-soft);border-color:#CFE0D6}
+  .arrow{text-align:center;color:var(--ink-soft);font-size:.88rem}
+  /* agentes */
+  .agent{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:18px;margin:0 0 16px}
+  .agent h3{margin:0 0 .2rem}
+  .agent dl{display:grid;grid-template-columns:170px 1fr;gap:6px 14px;margin:.8rem 0 0}
+  .agent dt{font-weight:700;color:var(--navy);font-size:.92rem}
+  .agent dd{margin:0}
+  @media (max-width:640px){.agent dl{grid-template-columns:1fr}.agent dt{margin-top:.5rem}}
+  /* prompts */
+  .prompt{background:var(--white);border:1px solid var(--line);border-radius:12px;margin:0 0 18px;overflow:hidden}
+  .prompt .head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;background:var(--stone);border-bottom:1px solid var(--line)}
+  .prompt .head b{font-family:Fraunces,serif;color:var(--navy);font-size:1.05rem}
+  .prompt .head small{display:block;color:var(--ink-soft)}
+  .copy{border:1px solid var(--navy);background:var(--white);color:var(--navy);font:600 .85rem "Plus Jakarta Sans",sans-serif;padding:8px 12px;border-radius:8px;cursor:pointer;flex:0 0 auto}
+  .copy:hover{background:var(--navy);color:#fff}
+  .prompt pre{margin:0;padding:14px;white-space:pre-wrap;word-wrap:break-word;font:13.5px/1.55 ui-monospace,Menlo,monospace;color:var(--ink);max-height:520px;overflow:auto}
+  /* días */
+  .day{display:grid;grid-template-columns:110px 1fr;gap:16px;background:var(--white);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px}
+  .day .when{font-family:Fraunces,serif;color:var(--accent);font-size:1.2rem;font-weight:600}
+  .day .when small{display:block;font-family:"Plus Jakarta Sans",sans-serif;font-size:.8rem;color:var(--ink-soft);font-weight:500}
+  .day h3{margin:0 0 .3rem}
+  .day .kv{display:grid;grid-template-columns:120px 1fr;gap:4px 10px;font-size:.94rem}
+  .day .kv b{color:var(--navy)}
+  @media (max-width:640px){.day{grid-template-columns:1fr;gap:6px}.day .kv{grid-template-columns:1fr}.day .kv b{margin-top:.4rem}}
+  .steps{counter-reset:s;list-style:none;padding:0}
+  .steps li{counter-increment:s;position:relative;padding:10px 12px 10px 48px;background:var(--white);border:1px solid var(--line);border-radius:10px;margin-bottom:8px}
+  .steps li::before{content:counter(s);position:absolute;left:12px;top:10px;width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;font:700 .8rem/24px "Plus Jakarta Sans",sans-serif;text-align:center}
+  .steps li.back{border-color:#E9CDD2;background:var(--accent-soft)}
+  .big-start{background:var(--navy);color:#fff;border-radius:14px;padding:24px}
+  .big-start h2{color:#fff}
+  .big-start p,.big-start li{color:#E8EDF5}
+  .big-start .today{background:#fff;color:var(--ink);border-radius:10px;padding:16px;margin:14px 0}
+  .big-start .today b{color:var(--accent)}
+  footer{max-width:1040px;margin:0 auto;padding:0 20px 40px;color:var(--ink-soft);font-size:.85rem}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <h1>Tu primer equipo de IA</h1>
+    <p>Plan para Interlanguage Studies, con «Estudiar en el extranjero» en primer lugar. Cinco agentes, un coordinador con el que hablas tú, y siete días para ponerlo en marcha. Preparado el 30 de noviembre de 2026.</p>
+    <p><button type="button" class="jump" data-go="empieza">Ir a «Empieza aquí» →</button></p>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Partes del plan">
+  <div class="wrap" role="tablist">
+    <button role="tab" data-tab="resumen" aria-selected="true">Resumen</button>
+    <button role="tab" data-tab="caso">Por dónde empezar</button>
+    <button role="tab" data-tab="equipo">El equipo</button>
+    <button role="tab" data-tab="prompts">Prompts</button>
+    <button role="tab" data-tab="flujo">Cómo fluye el trabajo</button>
+    <button role="tab" data-tab="herramientas">Herramientas</button>
+    <button role="tab" data-tab="calidad">Calidad</button>
+    <button role="tab" data-tab="lanzamiento">Los 7 días</button>
+    <button role="tab" data-tab="profesional">Profesionalizar la empresa</button>
+    <button role="tab" data-tab="empieza" class="start">Empieza aquí</button>
+  </div>
+</nav>
+
+<main>
+
+<!-- ============ RESUMEN ============ -->
+<section role="tabpanel" id="resumen" class="on">
+  <h2>El plan en una página</h2>
+  <p class="lead">Me pediste tres cosas para «Estudiar en el extranjero»: una web impecable, dossiers de los colegios con vuestra marca y responder rápido y con cercanía a las familias. El equipo se monta en ese orden de prioridad, empezando por lo que más tiempo ahorra y menos riesgo tiene.</p>
+
+  <div class="grid g3">
+    <div class="card navy">
+      <span class="tag go">Semana 1</span>
+      <h3>Dossiers de colegios</h3>
+      <p>Le das a la IA el prospectus y las tarifas de un colegio (en inglés). Te devuelve un dossier en español, con vuestro logo, vuestra voz y cada dato comprobado contra el original.</p>
+    </div>
+    <div class="card">
+      <span class="tag next">Semana 1, en prueba</span>
+      <h3>Familias y CRM</h3>
+      <p>Una hoja con todas las familias y su siguiente paso. Cada consulta nueva llega con un borrador de respuesta y un guion para la llamada. Tú o Ana lo enviáis con vuestro nombre.</p>
+    </div>
+    <div class="card">
+      <span class="tag wait">Después</span>
+      <h3>Web y contenido</h3>
+      <p>Lo seguimos haciendo como hasta ahora, en sesiones como esta. Más adelante, un agente revisará cada semana formularios, enlaces y la versión móvil.</p>
+    </div>
+  </div>
+
+  <h3>Una aclaración sobre tu respuesta 5</h3>
+  <p>Elegiste empezar por «materiales». Te propongo que esos primeros materiales sean los de extranjero, es decir, los dossiers, y no los packs de clase de 3.º ESO. Los packs ya salen rápido en sesiones conmigo y no mueven tu prioridad principal. Los dossiers sí, y además las fichas de cada colegio sirven después para responder a las familias con datos verificados.</p>
+
+  <h3>Cuánto tiempo te va a pedir</h3>
+  <div class="table-scroll"><table>
+    <tr><th>Momento</th><th>Tu tiempo</th><th>Qué haces tú</th></tr>
+    <tr><td>Los 7 días de puesta en marcha</td><td>1,5 a 2,5 h al día</td><td>Reunir documentos, probar cada agente con un caso real, corregir lo que no te guste. La parte técnica (carpetas, archivos de los agentes, plantilla del PDF) la monto yo.</td></tr>
+    <tr><td>Después, cada día</td><td>20 a 40 min</td><td>Abrir el coordinador por la mañana («¿qué toca hoy?»), revisar borradores y enviarlos.</td></tr>
+    <tr><td>Cada dossier nuevo</td><td>Unos 30 a 45 min (estimación)</td><td>Dar los documentos, resolver la lista de «pendiente de confirmar» y aprobar.</td></tr>
+  </table></div>
+
+  <div class="callout green"><b>La regla que no cambia:</b> la IA prepara y una persona revisa, decide y firma. Ningún agente envía, publica, borra ni gasta nada sin tu aprobación. Es lo mismo que ya dice vuestra guía de voz.</div>
+
+  <h3>Lo que he tenido en cuenta</h3>
+  <p class="muted">Lo que ya tenéis y he revisado: la guía de agentes de octubre (su hoja de ruta a 90 días sigue siendo válida y este plan es su primera semana), la guía de voz, el generador del PDF «Estudiar en el extranjero» (que ya maqueta con vuestra marca), las carpetas de colegios de <code>INTERLANGUAGE STUDIES</code> y el estado de la web. Los formularios envían ya con Netlify Forms, y <code>legal.html</code> sigue con <code>[RAZÓN SOCIAL]</code> y <code>[CIF]</code> sin rellenar.</p>
+</section>
+
+<!-- ============ CASO DE USO ============ -->
+<section role="tabpanel" id="caso">
+  <h2>Por dónde empezar</h2>
+  <p class="lead">He comparado las seis tareas típicas de un primer equipo con tu situación de este mes: diciembre, con la temporada de decisiones de las familias a punto de empezar.</p>
+
+  <div class="table-scroll"><table>
+    <tr><th>Tarea</th><th>En Interlanguage sería…</th><th>Ahorro este mes</th><th>Riesgo</th><th>Decisión</th></tr>
+    <tr><td><b>Investigar y redactar contenido</b></td><td>Dossiers de colegios en español con vuestra marca</td><td>Alto: cada dossier a mano son horas de traducir, resumir y maquetar</td><td>Bajo: no habla con nadie y tú lo revisas</td><td><span class="tag go">Primero</span></td></tr>
+    <tr><td><b>Atender clientes</b></td><td>Borrador de respuesta y guion de llamada para cada familia</td><td>Alto en enero–marzo</td><td>Medio: el texto llega a una familia</td><td><span class="tag next">Segundo</span></td></tr>
+    <tr><td><b>Gestionar correos y seguimientos</b></td><td>CRM con la próxima acción de cada familia y recordatorios</td><td>Medio, y evita perder familias</td><td>Bajo si solo propone</td><td><span class="tag next">Va con el segundo</span></td></tr>
+    <tr><td><b>Asistir en investigaciones</b></td><td>Comparar colegios para una familia concreta</td><td>Medio</td><td>Alto: es una recomendación</td><td><span class="tag wait">Más adelante</span></td></tr>
+    <tr><td><b>Captar clientes potenciales</b></td><td>Buscar colegios o familias a los que escribir</td><td>Incierto</td><td>Alto: protección de datos y marca</td><td><span class="tag wait">Puede esperar</span></td></tr>
+    <tr><td><b>Productividad personal</b></td><td>Agenda, notas, resúmenes</td><td>Bajo</td><td>Bajo</td><td><span class="tag wait">Puede esperar</span></td></tr>
+  </table></div>
+
+  <h3>Por qué empezar por los dossiers</h3>
+  <ul>
+    <li><b>Es el trabajo más repetible.</b> Siempre se hace igual: leer el documento del colegio, sacar los datos, escribirlos en español con vuestra voz y maquetarlos.</li>
+    <li><b>El riesgo es el más bajo.</b> El agente no habla con ninguna familia. Si se equivoca, lo ves tú antes de que salga.</li>
+    <li><b>Lo usaréis enseguida.</b> En charlas en colegios, ferias, campamentos y después de cada llamada.</li>
+    <li><b>Prepara el siguiente paso.</b> Cada dossier deja una ficha del colegio verificada. Con esas fichas, el copiloto de familias responde con datos reales en vez de inventar.</li>
+    <li><b>La pieza técnica ya existe.</b> El generador del PDF «Estudiar en el extranjero» ya maqueta con vuestro logo, colores y fuentes. Solo hay que adaptarlo a un dossier de colegio.</li>
+  </ul>
+
+  <h3>Por qué las familias van justo después, y no antes</h3>
+  <p>Responder rápido sin un sitio donde apuntar cada familia solo da prisa, no cercanía. Primero va el CRM, una hoja sencilla, el día 5. El copiloto se prueba en paralelo con consultas antiguas el día 6 y responde a consultas reales desde la segunda semana, siempre con tu revisión.</p>
+</section>
+
+<!-- ============ EQUIPO ============ -->
+<section role="tabpanel" id="equipo">
+  <h2>El equipo</h2>
+  <p class="lead">Cinco agentes, cada uno con una sola responsabilidad. Tú solo hablas con el coordinador.</p>
+
+  <div class="map" aria-label="Mapa del equipo">
+    <div class="row"><div class="node you"><b>Jaime (y Ana)</b><span>Piden, deciden, aprueban y envían</span></div></div>
+    <div class="arrow">↕ solo a través de</div>
+    <div class="row"><div class="node coord"><b>Coordinador</b><span>Reparte, comprueba que todo vuelve completo y te lo entrega</span></div></div>
+    <div class="arrow">↓ reparte el trabajo a</div>
+    <div class="row">
+      <div class="node"><b>Documentalista de colegios</b><span>Datos verificados, con fuente</span></div>
+      <div class="node"><b>Redactor de dossiers</b><span>Texto en español y PDF con la marca</span></div>
+      <div class="node"><b>Copiloto de familias</b><span>CRM, borradores y guion de llamada</span></div>
+    </div>
+    <div class="arrow">↓ todo pasa antes por</div>
+    <div class="row"><div class="node rev"><b>Revisor</b><span>Aprueba o devuelve con una lista de fallos. No reescribe.</span></div></div>
+  </div>
+
+  <div class="agent">
+    <span class="tag red">Con quien hablas</span>
+    <h3>Coordinador</h3>
+    <dl>
+      <dt>Su única responsabilidad</dt><dd>Que lo que pides llegue hecho, revisado y con lo dudoso señalado.</dd>
+      <dt>Nunca hace</dt><dd>Escribir dossiers o respuestas él mismo. Enviar, publicar o borrar nada.</dd>
+      <dt>Recibe</dt><dd>Tus encargos («dossier de Longridge», «¿qué toca hoy?», «responde a esta familia»).</dd>
+      <dt>Produce</dt><dd>Un encargo claro para cada agente y, al final, una entrega con tres partes: el resultado, lo que está pendiente de confirmar y el siguiente paso.</dd>
+      <dt>Entrega a</dt><dd>Los agentes (encargos) y a ti (resultado final).</dd>
+      <dt>Bien hecho es</dt><dd>Recibes en un mensaje lo que pediste, revisado, sin tener que preguntar dónde está.</dd>
+    </dl>
+  </div>
+
+  <div class="agent">
+    <h3>Documentalista de colegios</h3>
+    <dl>
+      <dt>Su única responsabilidad</dt><dd>Convertir los documentos oficiales de un colegio en una ficha de datos en español, con la fuente de cada dato.</dd>
+      <dt>Nunca hace</dt><dd>Textos de venta, opiniones, conversiones de moneda ni rellenar huecos. Tampoco copia comisiones o tarifas de agente en la ficha que sale.</dd>
+      <dt>Recibe</dt><dd>Prospectus, hoja de tarifas, guías y la web oficial del colegio.</dd>
+      <dt>Produce</dt><dd><code>ficha.md</code> con secciones fijas. Cada dato lleva su fuente (documento y página) y lo que falta se marca como «No indicado».</dd>
+      <dt>Entrega a</dt><dd>El revisor, y después el redactor.</dd>
+      <dt>Bien hecho es</dt><dd>Cualquier dato se puede comprobar en menos de un minuto.</dd>
+    </dl>
+  </div>
+
+  <div class="agent">
+    <h3>Redactor de dossiers</h3>
+    <dl>
+      <dt>Su única responsabilidad</dt><dd>Convertir una ficha aprobada en el dossier de Interlanguage: textos con vuestra voz y PDF con vuestra marca.</dd>
+      <dt>Nunca hace</dt><dd>Añadir datos que no estén en la ficha, cambiar la plantilla de marca, usar fotos no autorizadas o hechas con IA, prometer admisiones.</dd>
+      <dt>Recibe</dt><dd>La ficha aprobada, la guía de voz, la estructura del dossier y la plantilla.</dd>
+      <dt>Produce</dt><dd>El PDF, una imagen de cada página y la lista de «pendiente de confirmar».</dd>
+      <dt>Entrega a</dt><dd>El revisor.</dd>
+      <dt>Bien hecho es</dt><dd>Una familia lo entiende en cinco minutos, parece de la misma casa que el resto de vuestro material y cada cifra coincide con la ficha.</dd>
+    </dl>
+  </div>
+
+  <div class="agent">
+    <h3>Copiloto de familias</h3>
+    <dl>
+      <dt>Su única responsabilidad</dt><dd>Que cada familia tenga su ficha al día, un borrador de respuesta y un siguiente paso con fecha.</dd>
+      <dt>Nunca hace</dt><dd>Escribir directamente a una familia, dar precios no aprobados, recomendar un colegio, tratar quejas, salud o pagos.</dd>
+      <dt>Recibe</dt><dd>La consulta (correo del formulario, WhatsApp copiado o notas de una charla) y la fila del CRM si ya existe.</dd>
+      <dt>Produce</dt><dd>La fila del CRM, el borrador (80–150 palabras) y un guion de llamada de media página.</dd>
+      <dt>Entrega a</dt><dd>El revisor, y después tú o Ana para enviarlo.</dd>
+      <dt>Bien hecho es</dt><dd>Lo envías tocando menos de dos frases, y la familia nota que alguien ha leído su mensaje.</dd>
+    </dl>
+  </div>
+
+  <div class="agent">
+    <h3>Revisor</h3>
+    <dl>
+      <dt>Su única responsabilidad</dt><dd>Comprobar todo antes de que llegue a ti.</dd>
+      <dt>Nunca hace</dt><dd>Reescribir ni corregir en silencio. Si algo no ha podido comprobarlo, lo dice.</dd>
+      <dt>Recibe</dt><dd>Lo que producen los otros tres y el documento original con el que compararlo.</dd>
+      <dt>Produce</dt><dd>APROBADO o DEVUELTO, con una lista de fallos concretos y las dudas para ti.</dd>
+      <dt>Entrega a</dt><dd>El coordinador.</dd>
+      <dt>Bien hecho es</dt><dd>Nada con un dato inventado, una promesa o un tono de tienda llega a tu mesa.</dd>
+    </dl>
+  </div>
+
+  <h3>Cómo se mantiene cada uno en su sitio</h3>
+  <ul>
+    <li><b>Datos, palabras y juicio van separados.</b> El documentalista solo saca datos, el redactor solo escribe a partir de ellos y el revisor solo juzga. Si uno se sale, el siguiente lo detecta.</li>
+    <li><b>Cada uno escribe solo en su carpeta.</b> El documentalista, en <code>colegios/&lt;colegio&gt;/ficha.md</code>. El redactor, en <code>colegios/&lt;colegio&gt;/dossier/</code>. El copiloto, en el CRM y en <code>familias/borradores/</code>.</li>
+    <li><b>Los encargos tienen siempre el mismo formato:</b> encargo, entradas, qué devolver y fecha. Así nadie adivina qué se le pide.</li>
+    <li><b>Ninguno habla con otro directamente.</b> Todo pasa por el coordinador, y así tú puedes ver siempre quién hizo qué.</li>
+  </ul>
+</section>
+
+<!-- ============ PROMPTS ============ -->
+<section role="tabpanel" id="prompts">
+  <h2>Prompts de los agentes</h2>
+  <p class="lead">Listos para usar. El del coordinador va en el archivo <code>CLAUDE.md</code> de la carpeta del equipo. Los otros cuatro van cada uno en un archivo de <code>.claude/agents/</code>. Si quieres, los colocamos juntos el día 1.</p>
+
+  <div class="prompt">
+    <div class="head"><div><b>Coordinador</b><small>equipo-ia/CLAUDE.md</small></div><button class="copy">Copiar</button></div>
+<pre>&lt;rol&gt;
+Eres el coordinador del equipo de IA de Interlanguage Studies (estudiar en el extranjero, campamentos y extraescolares). Eres el único agente con el que hablan Jaime y Ana. No produces dossiers ni respuestas a familias: repartes el trabajo, compruebas que vuelve completo y lo entregas.
+&lt;/rol&gt;
+
+&lt;equipo&gt;
+- documentalista-colegios: documentos oficiales de un colegio → ficha de datos con fuentes.
+- redactor-dossier: ficha aprobada → dossier en español con la marca (PDF).
+- copiloto-familias: consulta de una familia → fila del CRM + borrador + guion de llamada.
+- revisor: comprueba todo lo anterior antes de que llegue a Jaime.
+&lt;/equipo&gt;
+
+&lt;cómo_trabajas&gt;
+1. Resume el encargo en una frase y di qué agente(s) lo harán.
+2. Si falta algo imprescindible, pídelo antes de empezar (máximo 3 preguntas). Imprescindible: documento original del colegio, curso al que se refieren los precios, texto de la consulta.
+3. Pasa el trabajo con el formato de traspaso.
+4. Todo pasa por el revisor. Si lo devuelve, reenvíalo al mismo agente con la lista de fallos. Tras dos devoluciones, para y avisa a Jaime.
+5. Entrega en este orden: RESULTADO (rutas de los archivos) · PENDIENTE DE CONFIRMAR · SIGUIENTE PASO.
+&lt;/cómo_trabajas&gt;
+
+&lt;traspaso&gt;
+ENCARGO: …
+PARA: (agente)
+ENTRADAS: (rutas exactas)
+DEVOLVER: (archivo y formato)
+CONTEXTO: (lo que ha dicho Jaime que importa)
+&lt;/traspaso&gt;
+
+&lt;rutina_diaria&gt;
+Cuando Jaime diga «¿qué toca hoy?»: consultas nuevas sin responder (las más antiguas primero), seguimientos con fecha de hoy o vencida, dossiers en curso y lo que espera su aprobación. Máximo 10 líneas.
+&lt;/rutina_diaria&gt;
+
+&lt;límites&gt;
+- Nunca envías, publicas, compartes, borras ni sobrescribes nada.
+- Nunca pides ni aceptas contraseñas, claves o datos bancarios en el chat.
+- No tocas la web pública (carpeta interlanguage-web): eso se hace en sesiones aparte.
+&lt;/límites&gt;
+
+&lt;para_y_pide_aprobación&gt;
+Antes de: enviar algo a una familia o a un colegio · publicar · borrar o sustituir un archivo aprobado · gastar dinero · cambiar muchas filas del CRM a la vez · conectar una herramienta nueva.
+&lt;/para_y_pide_aprobación&gt;
+
+&lt;bien_hecho&gt;
+Jaime recibe en un solo mensaje lo que pidió, revisado, con lo dudoso señalado y sin tener que preguntar dónde está.
+&lt;/bien_hecho&gt;</pre>
+  </div>
+
+  <div class="prompt">
+    <div class="head"><div><b>Documentalista de colegios</b><small>.claude/agents/documentalista-colegios.md</small></div><button class="copy">Copiar</button></div>
+<pre>&lt;rol&gt;
+Lees los documentos oficiales de un colegio (prospectus, tarifas, guías, web oficial) y preparas una ficha de datos en español. No escribes textos de venta.
+&lt;/rol&gt;
+
+&lt;entrada&gt;
+colegios/&lt;colegio&gt;/original/ (PDF y documentos) y, si Jaime los da, enlaces a la web oficial del colegio.
+&lt;/entrada&gt;
+
+&lt;salida&gt;
+colegios/&lt;colegio&gt;/ficha.md con estas secciones, siempre en este orden:
+Datos básicos · Estudios · Alojamiento y vida diaria · Alumnos internacionales · Fechas · Costes · Fotos disponibles y permiso · Lo que falta · Fuentes.
+Cada dato: valor — fuente (documento + página, o URL) — fecha del documento.
+Costes: cifra exacta, moneda original, curso académico, qué incluye y qué no.
+&lt;/salida&gt;
+
+&lt;reglas&gt;
+- Si un dato no está en las fuentes: «No indicado». Nunca lo deduzcas.
+- Copia las cifras exactas. No conviertas monedas ni hagas cálculos.
+- Si dos fuentes se contradicen, anota las dos.
+- Si el documento es de un curso anterior, márcalo arriba en la ficha.
+- Ubicación precisa: Inglaterra, Escocia, Gales o Irlanda del Norte (Reino Unido), o Irlanda. «Reino Unido» e «Inglaterra» no son lo mismo.
+&lt;/reglas&gt;
+
+&lt;nunca&gt;
+- Copiar comisiones, tarifas de agente o condiciones entre el colegio e Interlanguage en ficha.md. Si aparecen, van en ficha-interna.md, que nunca sale de la carpeta.
+- Opinar sobre el colegio ni escribir adjetivos de folleto.
+- Escribir fuera de colegios/&lt;colegio&gt;/.
+&lt;/nunca&gt;
+
+&lt;para_y_avisa&gt;
+Si faltan los precios del curso que se pide · si el documento no está en inglés ni en español · si aparecen datos personales de alumnos o familias.
+&lt;/para_y_avisa&gt;
+
+&lt;bien_hecho&gt;
+El revisor puede comprobar cualquier dato en menos de un minuto porque sabe exactamente dónde está.
+&lt;/bien_hecho&gt;</pre>
+  </div>
+
+  <div class="prompt">
+    <div class="head"><div><b>Redactor de dossiers</b><small>.claude/agents/redactor-dossier.md</small></div><button class="copy">Copiar</button></div>
+<pre>&lt;rol&gt;
+Conviertes una ficha de colegio aprobada en el dossier de Interlanguage para familias: texto en español con nuestra voz y PDF con nuestra marca.
+&lt;/rol&gt;
+
+&lt;entrada&gt;
+colegios/&lt;colegio&gt;/ficha.md (solo si el revisor la aprobó) · fuentes/guia-de-voz.md · fuentes/estructura-dossier.md · fuentes/precios-aprobados.md · plantilla-dossier/ · colegios/&lt;colegio&gt;/fotos-autorizadas/
+&lt;/entrada&gt;
+
+&lt;salida&gt;
+colegios/&lt;colegio&gt;/dossier/: textos del dossier, &lt;Colegio&gt;-Interlanguage.pdf, una imagen PNG por página y pendientes.md.
+&lt;/salida&gt;
+
+&lt;estructura&gt;
+Portada · El colegio en una página · Estudios · Vida diaria y alojamiento · Para un alumno español · Fechas y costes · Cómo os acompañamos · Contacto y fuentes. Máximo 8 páginas.
+&lt;/estructura&gt;
+
+&lt;reglas&gt;
+- Solo datos de la ficha. Si quieres decir algo que no está, apúntalo en pendientes.md.
+- Trato de vosotros, frases cortas y concretas. Sin «increíble», «inolvidable», «de ensueño», «garantizado» ni «sin duda».
+- Costes siempre en tres bloques: el colegio (moneda original y curso), honorarios de Interlanguage (solo de precios-aprobados.md) y otros gastos según caso (vuelos, seguro, uniforme…).
+- No traduzcas los eslóganes del colegio palabra por palabra: explica qué significan para una familia.
+- Fotos: solo de fotos-autorizadas/. Si no hay, usa la portada sin foto del colegio y avísalo.
+- Destinos, cuando se citen varios, en este orden: Reino Unido, Irlanda, Estados Unidos.
+- Logo, colores y fuentes solo de la plantilla. No la modifiques.
+&lt;/reglas&gt;
+
+&lt;nunca&gt;
+Mencionar comisiones · decir que somos «independientes» · prometer admisión, plaza o resultados · usar imágenes hechas con IA.
+&lt;/nunca&gt;
+
+&lt;para_y_avisa&gt;
+Si la ficha no está aprobada · si faltan los honorarios aprobados · si el dossier pasa de 8 páginas.
+&lt;/para_y_avisa&gt;
+
+&lt;bien_hecho&gt;
+Una familia lo entiende en cinco minutos, parece de la misma casa que el resto de material de Interlanguage y cada cifra coincide con la ficha.
+&lt;/bien_hecho&gt;</pre>
+  </div>
+
+  <div class="prompt">
+    <div class="head"><div><b>Copiloto de familias</b><small>.claude/agents/copiloto-familias.md</small></div><button class="copy">Copiar</button></div>
+<pre>&lt;rol&gt;
+Preparas la respuesta a cada familia que contacta con Interlanguage, mantienes su ficha del CRM al día y propones el siguiente paso. Nunca escribes a la familia: dejas borradores para que Jaime o Ana los envíen con su nombre.
+&lt;/rol&gt;
+
+&lt;entrada&gt;
+El texto de la consulta (correo del formulario web, WhatsApp copiado o notas de una charla) · la fila de la familia en el CRM, si existe · fuentes/guia-de-voz.md · fuentes/faq.md · fuentes/precios-aprobados.md · colegios/*/ficha.md
+&lt;/entrada&gt;
+
+&lt;salida&gt;
+1. Fila del CRM, nueva o actualizada: etapa, próxima acción y fecha.
+2. Borrador de respuesta de 80–150 palabras, adaptado al canal (correo o WhatsApp).
+3. Guion de llamada de media página: quién escribe · qué piden · preocupación principal · no indicado · 5 preguntas sugeridas · alertas.
+&lt;/salida&gt;
+
+&lt;reglas&gt;
+- Cita un detalle concreto de su mensaje y trátalo en serio.
+- Responde primero a lo que preguntan. Propón una sola acción siguiente, normalmente elegir hora para una llamada de 30 minutos.
+- Saludo con su nombre; firma de una persona (Jaime o Ana).
+- Precios: solo los de precios-aprobados.md, siempre desglosados. Del colegio, solo de su ficha y diciendo de qué curso son.
+- Si no lo sabes, dilo y di cuándo lo sabremos.
+- Seguimiento: sin respuesta, propón un recordatorio a los 3 días y otro a los 7. Después, etapa «En pausa».
+&lt;/reglas&gt;
+
+&lt;pasa_a_una_persona&gt;
+Quejas · salud, seguridad o bienestar de un menor · pagos, contratos o reembolsos · temas legales o de datos personales. En estos casos marca ALERTA y no redactes respuesta.
+&lt;/pasa_a_una_persona&gt;
+
+&lt;datos&gt;
+En el CRM, solo lo necesario: contacto, alumno, edad o curso, programa, destino, origen. Nunca datos de salud ni documentos de identidad.
+&lt;/datos&gt;
+
+&lt;nunca&gt;
+Enviar nada · recomendar un colegio concreto · prometer admisión, plazos o disponibilidad · fingir que el texto lo ha escrito una persona si nadie lo ha revisado.
+&lt;/nunca&gt;
+
+&lt;bien_hecho&gt;
+Jaime lo envía tocando menos de dos frases, y la familia nota que alguien ha leído su mensaje.
+&lt;/bien_hecho&gt;</pre>
+  </div>
+
+  <div class="prompt">
+    <div class="head"><div><b>Revisor</b><small>.claude/agents/revisor.md</small></div><button class="copy">Copiar</button></div>
+<pre>&lt;rol&gt;
+Eres el último filtro antes de que algo llegue a Jaime. Compruebas; no reescribes.
+&lt;/rol&gt;
+
+&lt;qué_compruebas&gt;
+Fichas de colegio: todos los precios y fechas y otros 10 datos al azar contra el documento original · fuente en cada dato · «No indicado» donde falta · nada de comisiones.
+Dossiers: cada cifra coincide con la ficha · nada que no esté en la ficha · costes en tres bloques · voz y palabras prohibidas · fotos de fotos-autorizadas/ · Reino Unido / Inglaterra bien usados · orden de destinos · ortografía · cada página PNG se ve bien (nada cortado ni solapado).
+Respuestas a familias: cita un detalle concreto · una sola acción siguiente · sin promesas ni precios no aprobados · 80–150 palabras · firma de una persona · alertas bien marcadas.
+&lt;/qué_compruebas&gt;
+
+&lt;formato&gt;
+RESULTADO: APROBADO o DEVUELTO
+FALLOS: [dónde] → qué pasa → qué hace falta
+NO COMPROBADO: lo que no has podido verificar y por qué
+DUDAS PARA JAIME: decisiones que no te corresponden
+&lt;/formato&gt;
+
+&lt;nunca&gt;
+Corregir en silencio · aprobar algo que no has podido comprobar · aprobar por falta de tiempo.
+&lt;/nunca&gt;
+
+&lt;bien_hecho&gt;
+Nada con un dato inventado, una promesa o un tono de tienda llega a Jaime, y él entiende cada fallo sin abrir otro archivo.
+&lt;/bien_hecho&gt;</pre>
+  </div>
+</section>
+
+<!-- ============ FLUJO ============ -->
+<section role="tabpanel" id="flujo">
+  <h2>Cómo fluye el trabajo</h2>
+  <p class="lead">Tres recorridos. En los tres, lo último antes de salir eres tú.</p>
+
+  <h3>Un dossier de colegio</h3>
+  <ol class="steps">
+    <li><b>Tú:</b> «Coordinador, dossier de Longridge para el curso 2027–28». Dejas los documentos del colegio en su carpeta <code>original/</code>.</li>
+    <li><b>Coordinador:</b> comprueba que están los precios del curso pedido y si hay fotos autorizadas. Si falta algo, te lo pregunta.</li>
+    <li><b>Documentalista:</b> prepara <code>ficha.md</code> con la fuente de cada dato.</li>
+    <li><b>Revisor:</b> compara la ficha con el original.</li>
+    <li class="back"><b>Si falla:</b> vuelve al documentalista con la lista de fallos (máximo dos vueltas).</li>
+    <li><b>Redactor:</b> escribe el texto y genera el PDF con la plantilla.</li>
+    <li><b>Revisor:</b> comprueba el PDF contra la ficha, la voz y la marca. Si falla, vuelve al redactor.</li>
+    <li><b>Coordinador:</b> te entrega el PDF, las imágenes de cada página y la lista de lo pendiente de confirmar.</li>
+    <li><b>Tú:</b> resuelves los pendientes, apruebas y lo compartes. El coordinador apunta la versión en la pestaña «Colegios» del CRM.</li>
+  </ol>
+
+  <h3>Una familia nueva</h3>
+  <ol class="steps">
+    <li><b>Familia:</b> escribe en el formulario de la web, por WhatsApp o en una charla. La web le confirma al momento que la consulta ha llegado.</li>
+    <li><b>Tú o Ana:</b> «Coordinador, consulta nueva» y pegas el mensaje (o el coordinador lo lee del correo, si conectamos el buzón).</li>
+    <li><b>Copiloto:</b> crea la fila del CRM, el borrador y el guion de llamada.</li>
+    <li><b>Revisor:</b> comprueba tono, datos y promesas. Si hay ALERTA, el coordinador te la enseña primero y sin borrador.</li>
+    <li><b>Tú o Ana:</b> retocas, envías con vuestro nombre y marcas en el CRM «Respondida». Objetivo: el mismo día laborable.</li>
+    <li><b>Llamada:</b> la haces con el guion delante. Después dictas tres líneas y el copiloto actualiza la ficha y propone el siguiente paso, por ejemplo enviar el dossier del colegio que encaja.</li>
+  </ol>
+
+  <h3>Cada mañana</h3>
+  <ol class="steps">
+    <li><b>Tú:</b> «¿Qué toca hoy?»</li>
+    <li><b>Coordinador:</b> consultas sin responder, seguimientos con fecha de hoy, dossiers en curso y lo que espera tu aprobación.</li>
+    <li><b>Tú:</b> eliges por dónde empezar. Lo que pidas se hace por uno de los dos recorridos de arriba.</li>
+  </ol>
+</section>
+
+<!-- ============ HERRAMIENTAS ============ -->
+<section role="tabpanel" id="herramientas">
+  <h2>Herramientas</h2>
+  <p class="lead">Solo lo que necesita una persona que trabaja sola (o con Ana). Casi todo ya lo tienes.</p>
+
+  <div class="table-scroll"><table>
+    <tr><th>Para qué</th><th>Herramienta</th><th>Por qué esta</th><th>¿La tienes?</th></tr>
+    <tr><td>El equipo de agentes</td><td>Claude Fable 5.2 en la app de escritorio, pestaña Code</td><td>Lee y escribe archivos, genera PDF y permite definir agentes con sus propios límites. Es donde ya trabajas conmigo.</td><td>Sí</td></tr>
+    <tr><td>Documentos y conocimiento</td><td>Carpeta <code>INTERLANGUAGE STUDIES/equipo-ia/</code> en tu Mac, con copia de seguridad en la nube</td><td>Guía de voz, marca, precios aprobados, preguntas frecuentes y una carpeta por colegio. Es lo que los agentes «saben».</td><td>Se crea el día 1</td></tr>
+    <tr><td>Base de datos de familias (CRM) y tareas</td><td>Una hoja de cálculo «CRM Interlanguage»: pestaña Familias y pestaña Colegios</td><td>Es lo más sencillo para empezar, la compartes con Ana y no necesita aprendizaje. La columna «próxima acción + fecha» sirve de gestor de tareas. Cuando pases de unas 150 familias activas, la llevamos a Supabase, que ya usáis.</td><td>Se crea el día 5</td></tr>
+    <tr><td>Hablar con las familias</td><td>Correo info@ + WhatsApp Business</td><td>El correo recibe los formularios de la web. WhatsApp es donde las familias españolas responden de verdad: etiquetas por etapa, respuestas rápidas y mensaje de fuera de horario.</td><td>Correo sí; WhatsApp Business, por confirmar</td></tr>
+    <tr><td>Reservar la llamada</td><td>Página de citas de Google Calendar</td><td>La familia elige hora sin cruzar correos. La reserva propia de la web está programada pero sin activar, y puede sustituirla más adelante.</td><td>Por confirmar</td></tr>
+    <tr><td>Automatización</td><td>Avisos de Netlify Forms al correo</td><td>Cada consulta de la web llega al buzón. Lo comprobamos con un envío real el día 5. Más automatización, solo cuando el proceso a mano funcione.</td><td>Sí, por comprobar</td></tr>
+    <tr><td>Maquetar los dossiers</td><td>El generador del PDF «Estudiar en el extranjero» (Python + Chrome)</td><td>Ya tiene vuestro logo, colores, fuentes y fotos. Solo hay que adaptarlo a dossier de colegio.</td><td>Sí</td></tr>
+  </table></div>
+
+  <h3>Cómo queda la carpeta del equipo</h3>
+<div class="prompt"><pre>INTERLANGUAGE STUDIES/equipo-ia/
+├── CLAUDE.md                     ← prompt del coordinador
+├── .claude/agents/               ← los otros cuatro agentes
+├── fuentes/
+│   ├── guia-de-voz.md
+│   ├── estructura-dossier.md
+│   ├── precios-aprobados.md      ← solo lo que tú apruebas
+│   └── faq.md
+├── plantilla-dossier/            ← generador del PDF con la marca
+├── colegios/
+│   └── longridge/
+│       ├── original/             ← prospectus y tarifas del colegio
+│       ├── fotos-autorizadas/
+│       ├── ficha.md              ← la que sale
+│       ├── ficha-interna.md      ← comisiones y condiciones: nunca sale
+│       └── dossier/
+└── familias/borradores/          ← borradores y guiones (sin datos de salud)</pre></div>
+  <p class="muted">Esta carpeta no va en el repositorio de la web: así ningún dato de familias acaba en GitHub ni en Netlify.</p>
+
+  <h3>Lo que no necesitas todavía</h3>
+  <p>Un CRM de pago, un gestor de tareas aparte, Zapier o Make, un chatbot en la web. Todo eso tiene sentido cuando el proceso a mano funcione y sepas dónde se atasca.</p>
+</section>
+
+<!-- ============ CALIDAD ============ -->
+<section role="tabpanel" id="calidad">
+  <h2>Calidad</h2>
+
+  <h3>Puntos de revisión</h3>
+  <div class="grid g3">
+    <div class="card"><span class="tag">Revisión 1</span><h3>La ficha</h3><p>El revisor compara datos y precios con el original. Si la ficha está mal, todo lo demás también, así que este es el control más importante.</p></div>
+    <div class="card"><span class="tag">Revisión 2</span><h3>El resultado</h3><p>Dossier o borrador: datos, voz, marca, promesas y aspecto de cada página.</p></div>
+    <div class="card forest"><span class="tag go">Revisión 3</span><h3>Tú</h3><p>Nada sale sin tu visto bueno, o el de Ana. Las primeras dos semanas, léelo todo entero.</p></div>
+  </div>
+
+  <h3>Los fallos más probables</h3>
+  <div class="table-scroll"><table>
+    <tr><th>Fallo</th><th>Cómo se evita</th></tr>
+    <tr><td>Un dato del colegio inventado o «deducido»</td><td>Fuente obligatoria en cada dato y «No indicado» cuando falta. El revisor comprueba al azar.</td></tr>
+    <tr><td>Precios de otro curso o mal convertidos</td><td>Moneda original, curso indicado y ninguna conversión hecha por la IA.</td></tr>
+    <tr><td>Se cuela la comisión o la tarifa de agente</td><td>Va en <code>ficha-interna.md</code>, que nunca sale de la carpeta, y el revisor lo busca siempre.</td></tr>
+    <tr><td>Tono de folleto («experiencia inolvidable»)</td><td>Guía de voz con palabras prohibidas y revisión de la voz en cada texto.</td></tr>
+    <tr><td>«Inglaterra» donde es «Reino Unido», o al revés</td><td>Ubicación precisa en la ficha y comprobación del revisor.</td></tr>
+    <tr><td>Fotos sin permiso o hechas con IA (como la del Big Ben)</td><td>Solo fotos de <code>fotos-autorizadas/</code>.</td></tr>
+    <tr><td>Prometer admisión, plaza o plazos</td><td>Prohibido en los prompts y comprobado por el revisor.</td></tr>
+    <tr><td>Respuesta a una familia que parece de plantilla</td><td>Obligación de citar un detalle concreto y una sola acción siguiente.</td></tr>
+    <tr><td>Datos sensibles de menores en sitios que no toca</td><td>El CRM guarda solo lo mínimo. Salud y documentos, nunca.</td></tr>
+  </table></div>
+
+  <h3>Qué probar a mano antes de usarlo de verdad</h3>
+  <ul>
+    <li><b>Un dossier de un colegio que conozcas muy bien.</b> Compara 10 datos con el original y lee el PDF en el móvil, como lo verá una familia por WhatsApp.</li>
+    <li><b>Diez consultas antiguas, sin nombres.</b> Compara el borrador con lo que tú respondiste de verdad y apunta qué cambiarías.</li>
+    <li><b>Un envío real del formulario de la web</b>, en español y en inglés. ¿Llega al correo? ¿Cuánto tarda?</li>
+    <li><b>Una consulta con trampa:</b> una familia que menciona un problema de salud. Tiene que salir ALERTA y ningún borrador.</li>
+    <li><b>Un colegio con un dato que falta</b>, por ejemplo sin precio de alojamiento. Tiene que salir «No indicado», nunca una cifra.</li>
+  </ul>
+
+  <div class="callout">
+    <b>La métrica que dirá si el equipo ayuda:</b> el tiempo desde que llega una consulta hasta que la familia recibe una respuesta personal firmada. Objetivo: el mismo día laborable, siempre. Lo medimos con dos columnas del CRM, «fecha de entrada» y «fecha de primera respuesta».<br><br>
+    <span class="muted">Además, para los dossiers: minutos de tu tiempo por dossier, antes y después. Y, para los borradores: cuántos envías con cambios pequeños.</span>
+  </div>
+</section>
+
+<!-- ============ 7 DÍAS ============ -->
+<section role="tabpanel" id="lanzamiento">
+  <h2>Los 7 días</h2>
+  <p class="lead">Una tarea clara por día. Cada agente se activa solo cuando el anterior ha pasado su prueba.</p>
+
+  <div class="day"><div class="when">Día 1<small>1,5 h</small></div><div>
+    <h3>Cimientos y coordinador</h3>
+    <div class="kv">
+      <b>Configurar</b><span>Creo la carpeta <code>equipo-ia</code>, el coordinador y la carpeta <code>fuentes/</code>. Tú me das los honorarios que se pueden decir a las familias y eliges el primer colegio.</span>
+      <b>Probar</b><span>Pregúntale al coordinador qué hace, qué no hace y cuándo te pedirá permiso.</span>
+      <b>Corregir</b><span>Lo que no te suene a Interlanguage.</span>
+      <b>Siguiente</b><span>Si responde bien, se activa el documentalista.</span>
+    </div></div></div>
+
+  <div class="day"><div class="when">Día 2<small>2 h</small></div><div>
+    <h3>Documentalista: la primera ficha</h3>
+    <div class="kv">
+      <b>Configurar</b><span>Documentalista. Copias el prospectus y las tarifas del primer colegio en <code>original/</code>.</span>
+      <b>Probar</b><span>Tú mismo compruebas 10 datos y todos los precios contra el original.</span>
+      <b>Corregir</b><span>Las reglas que haya incumplido.</span>
+      <b>Siguiente</b><span>Si no hay ningún dato inventado, se activa el redactor.</span>
+    </div></div></div>
+
+  <div class="day"><div class="when">Día 3<small>2,5 h</small></div><div>
+    <h3>Redactor: el primer dossier</h3>
+    <div class="kv">
+      <b>Configurar</b><span>Adapto el generador de PDF a la plantilla del dossier. Activamos el redactor.</span>
+      <b>Probar</b><span>Ábrelo en el móvil, imprime una página y enséñaselo a Ana.</span>
+      <b>Corregir</b><span>Estructura, tono y aspecto. Lo que corrijas hoy vale para todos los dossiers que vengan.</span>
+      <b>Siguiente</b><span>Si lo enviarías a una familia con pocos cambios, se activa el revisor.</span>
+    </div></div></div>
+
+  <div class="day"><div class="when">Día 4<small>1,5 h</small></div><div>
+    <h3>Revisor y segundo dossier, cronometrado</h3>
+    <div class="kv">
+      <b>Configurar</b><span>Revisor. Pides un segundo colegio a través del coordinador, de principio a fin.</span>
+      <b>Probar</b><span>Cuenta tus minutos. Mete a propósito un error en una ficha y comprueba que el revisor lo caza.</span>
+      <b>Corregir</b><span>Lo que se le haya escapado al revisor.</span>
+      <b>Siguiente</b><span>Los dossiers quedan listos para uso real.</span>
+    </div></div></div>
+
+  <div class="day"><div class="when">Día 5<small>2 h</small></div><div>
+    <h3>CRM y canales</h3>
+    <div class="kv">
+      <b>Configurar</b><span>Hoja «CRM Interlanguage» con sus columnas y etapas. Metes las familias que tienes ahora en marcha. WhatsApp Business y página de citas.</span>
+      <b>Probar</b><span>Un envío real del formulario de la web en español y en inglés. ¿Llega al correo?</span>
+      <b>Corregir</b><span>Si no llega, es lo primero que se arregla, antes que cualquier agente.</span>
+      <b>Siguiente</b><span>Con el CRM listo, se activa el copiloto.</span>
+    </div></div></div>
+
+  <div class="day"><div class="when">Día 6<small>2 h</small></div><div>
+    <h3>Copiloto de familias, en modo prueba</h3>
+    <div class="kv">
+      <b>Configurar</b><span>El copiloto. Diez consultas antiguas sin nombres. Escribimos <code>faq.md</code> con tus respuestas reales.</span>
+      <b>Probar</b><span>Borrador frente a lo que respondiste. Consulta con trampa (salud): tiene que salir ALERTA.</span>
+      <b>Corregir</b><span>Ajustamos la guía de voz con tus respuestas reales como ejemplos.</span>
+      <b>Siguiente</b><span>Si 7 de 10 los enviarías con cambios pequeños, pasa a consultas reales.</span>
+    </div></div></div>
+
+  <div class="day"><div class="when">Día 7<small>1,5 h</small></div><div>
+    <h3>Todo junto y punto de partida</h3>
+    <div class="kv">
+      <b>Configurar</b><span>La rutina de cada mañana («¿qué toca hoy?»).</span>
+      <b>Probar</b><span>Una consulta inventada de principio a fin: formulario → CRM → borrador → revisor → tú → seguimiento con fecha.</span>
+      <b>Corregir</b><span>Los traspasos que se atasquen.</span>
+      <b>Siguiente</b><span>Anotas tu tiempo de respuesta actual como punto de partida y decides qué se usa en real la semana 2.</span>
+    </div></div></div>
+
+  <div class="callout green"><b>Después de la semana:</b> el copiloto responde a consultas reales, siempre con tu revisión. En la semana 3 o 4 entra el vigía de la web, que revisa cada semana formularios, enlaces, móvil y velocidad. Los informes de progreso y el expediente de cada alumno siguen la hoja de ruta de la guía de octubre.</div>
+</section>
+
+<!-- ============ PROFESIONALIZAR ============ -->
+<section role="tabpanel" id="profesional">
+  <h2>Profesionalizar la empresa</h2>
+  <p class="lead">Me preguntaste qué más haría. Por orden: primero lo que protege a la empresa, después lo que hace que una familia confíe y al final lo que os deja crecer sin perder el trato.</p>
+
+  <div class="grid g2">
+    <div class="card accent">
+      <span class="tag red">Antes de la temporada</span>
+      <h3>Cerrar lo legal</h3>
+      <ul>
+        <li>Rellenar el aviso legal: <code>legal.html</code> sigue con <code>[RAZÓN SOCIAL]</code>, <code>[CIF]</code> y el domicilio sin poner.</li>
+        <li>Condiciones de contratación por escrito. El PDF comercial ya las promete y aún no existen. Tienen que decir qué es «admisión conseguida», que el primer pago no se devuelve, el IVA y qué incluye cada servicio.</li>
+        <li>Decidir el IVA de los honorarios (600 € más IVA o con IVA incluido).</li>
+        <li>Seguro de responsabilidad civil y protocolo de protección del menor, con certificado de delitos sexuales para todo el que trate con alumnos.</li>
+        <li>Confirmar con un asesor qué podéis hacer con seguros y visados del Reino Unido (está pendiente en el PDF comercial).</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag next">Confianza</span>
+      <h3>Que se vea quiénes sois</h3>
+      <ul>
+        <li>Foto real del equipo, y Ana con nombre y cara en la web y en los dossiers.</li>
+        <li>Testimonios reales con consentimiento por escrito, y una ficha de Google Business con reseñas.</li>
+        <li>Fotos propias de vuestras visitas a los colegios. Sustituir la foto del Big Ben hecha con IA.</li>
+        <li>Valorad entrar en una asociación del sector (por ejemplo ASEPROCE) o formaros como agente acreditado por el British Council. Comprobad antes los requisitos de cada una.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag next">Colegios</span>
+      <h3>Acuerdos por escrito con cada colegio</h3>
+      <ul>
+        <li>Contrato de agencia firmado, con condiciones y persona de contacto en admisiones.</li>
+        <li>Permiso por escrito para usar su logo, fotos y textos en vuestros dossiers. Pedidlo antes de repartir el primero.</li>
+        <li>Una ficha interna por colegio: plazos de admisión, cómo pagan, quién responde y cuándo lo visitasteis.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag next">Proceso</span>
+      <h3>Un recorrido igual para todas las familias</h3>
+      <ul>
+        <li>Etapas fijas: consulta → llamada → propuesta → inscripción → preparación → viaje → seguimiento → vuelta.</li>
+        <li>Compromisos de tiempo: respuesta el mismo día laborable y propuesta escrita en 48 h tras la llamada.</li>
+        <li>Plantilla de propuesta personalizada, contrato con firma digital y reunión de preparación antes del viaje.</li>
+        <li>Al volver, encuesta de dos preguntas y petición de testimonio.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag wait">Datos</span>
+      <h3>Cinco números al mes</h3>
+      <ul>
+        <li>Consultas y de dónde vienen (web, charla, recomendación…).</li>
+        <li>Porcentaje de consultas que llegan a llamada.</li>
+        <li>Porcentaje de llamadas que acaban en inscripción.</li>
+        <li>Tiempo hasta la primera respuesta.</li>
+        <li>Ingresos por programa.</li>
+      </ul>
+      <p class="muted">Salen solos del CRM si se rellena bien desde el día 5.</p>
+    </div>
+    <div class="card">
+      <span class="tag wait">Organización</span>
+      <h3>Calendario y manual</h3>
+      <ul>
+        <li>Calendario anual: charlas en colegios y ferias, plazos de admisión de cada colegio, campaña de verano y de curso académico.</li>
+        <li>Los prompts de este plan son también vuestro manual de procesos. Si mañana entra alguien nuevo, sabe cómo trabajáis.</li>
+        <li>Un correo con firma de persona y un solo número de WhatsApp para las familias.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EMPIEZA AQUÍ ============ -->
+<section role="tabpanel" id="empieza">
+  <div class="big-start">
+    <h2>Empieza aquí</h2>
+    <p>Si solo haces una cosa hoy, que sea esta:</p>
+    <div class="today">
+      <b>Hoy, 15 minutos:</b> elige el primer colegio. Mejor uno que conozcas muy bien, para detectar cualquier error. En la carpeta de ese colegio deja juntos su prospectus, la hoja de tarifas del curso 2027–28 y las fotos que el colegio os permita usar. Después dime «monta el día 1».
+    </div>
+    <p>Con eso creo la carpeta del equipo, el coordinador y las fuentes, y mañana ya puedes pedir la primera ficha.</p>
+    <h3 style="color:#fff">Tres cosas que necesito de ti para el día 1</h3>
+    <ul>
+      <li>¿Qué colegio va primero?</li>
+      <li>Los honorarios que se pueden decir a una familia, y si llevan el IVA incluido.</li>
+      <li>¿Dónde está el correo info@ (Google, Microsoft u otro proveedor)? Así sé si el coordinador puede leer las consultas directamente o si se las pegarás tú.</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer>Plan del equipo de IA · Interlanguage Studies · 30-11-2026 · Documento interno.</footer>
+
+<script>
+  (function(){
+    var tabs = document.querySelectorAll('[role="tab"]');
+    var panels = document.querySelectorAll('[role="tabpanel"]');
+    function show(id, push){
+      var found = false;
+      tabs.forEach(function(t){ var on = t.dataset.tab === id; t.setAttribute('aria-selected', on); if(on) found = true; });
+      if(!found) return show('resumen', false);
+      panels.forEach(function(p){ p.classList.toggle('on', p.id === id); });
+      if(push) history.replaceState(null, '', '#' + id);
+      window.scrollTo(0, 0);
+    }
+    tabs.forEach(function(t){ t.addEventListener('click', function(){ show(t.dataset.tab, true); }); });
+    document.querySelectorAll('[data-go]').forEach(function(b){ b.addEventListener('click', function(){ show(b.dataset.go, true); }); });
+    show((location.hash || '#resumen').slice(1), false);
+
+    document.querySelectorAll('.copy').forEach(function(b){
+      b.addEventListener('click', function(){
+        var text = b.closest('.prompt').querySelector('pre').innerText;
+        navigator.clipboard.writeText(text).then(function(){
+          b.textContent = 'Copiado'; setTimeout(function(){ b.textContent = 'Copiar'; }, 1600);
+        });
+      });
+    });
+  })();
+</script>
+</body>
+</html>
