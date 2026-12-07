@@ -74,8 +74,8 @@
 <link rel="preload" href="fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/newsreader-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/plus-jakarta-sans-wght-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="css/styles.css?v=164" as="style">
-<link rel="stylesheet" href="css/styles.css?v=164">
+<link rel="preload" href="css/styles.css?v=165" as="style">
+<link rel="stylesheet" href="css/styles.css?v=165">
 <link rel="stylesheet" href="css/motion.css?v=1">
 <link rel="stylesheet" href="css/extranjero.css?v=27">
 <link rel="stylesheet" href="css/recorridos.css?v=4">
@@ -1549,87 +1549,70 @@
   </div>
 </div>
 
-<div id="view-service-metodologia" class="view service-page" data-title="Quiénes somos" hidden>
+<div id="view-service-metodologia" class="view service-page qs" data-title="Quiénes somos" hidden>
 
-  <!-- 1 · QUIÉNES SOMOS: titular, fotos del equipo (empresa familiar; orden: la de rojo, la de negro y el chico) con sus nombres (Montse, Ana y Jaime) y el texto con el botón. -->
-  <section class="who-hero">
-    <div class="container who-top">
+  <!-- QUIÉNES SOMOS · diseño «Editorial ajustada» elegido por Jaime el 07-12-2026 (sin beige; ver AGENTS.md).
+       1 · Cabecera: titular + texto + botón a la izquierda; el equipo (Montse, Ana y Jaime) en grande a la derecha. -->
+  <section class="qs-hero">
+    <div class="container">
       <a href="#" class="svc-back" data-back>← Volver a servicios</a>
-      <span class="eyebrow">Quiénes somos</span>
-      <h1>Nos ocupamos de cada alumno, <em>uno por uno</em></h1>
-      <div class="who-intro">
-        <div class="who-people">
-          <p class="who-people-h">Somos una empresa familiar</p>
-          <ul class="who-people-list" aria-label="El equipo de Interlanguage">
-            <li><img src="images/equipo/equipo-1-320.webp" srcset="images/equipo/equipo-1-160.webp 160w, images/equipo/equipo-1-320.webp 320w" sizes="(max-width:600px) 92px, 124px" width="124" height="124" alt="" decoding="async"><span class="who-people-n">Montse</span></li>
-            <li><img src="images/equipo/equipo-2-320.webp" srcset="images/equipo/equipo-2-160.webp 160w, images/equipo/equipo-2-320.webp 320w" sizes="(max-width:600px) 92px, 124px" width="124" height="124" alt="" decoding="async"><span class="who-people-n">Ana</span></li>
-            <li><img src="images/equipo/equipo-3-320.webp" srcset="images/equipo/equipo-3-160.webp 160w, images/equipo/equipo-3-320.webp 320w" sizes="(max-width:600px) 92px, 124px" width="124" height="124" alt="" decoding="async"><span class="who-people-n">Jaime</span></li>
-          </ul>
-        </div>
-        <div class="who-intro-copy">
-          <p class="who-lead">Somos una empresa familiar que lleva más de 30 años acompañando a niños y jóvenes en su aprendizaje del inglés. Creemos en la educación de calidad, en el valor de las personas y en la importancia de conocer, escuchar y cuidar a cada familia.</p>
+      <div class="qs-hero-grid">
+        <div class="qs-hero-copy">
+          <span class="eyebrow">Quiénes somos</span>
+          <h1>Nos ocupamos de cada alumno, <em>uno por uno</em></h1>
+          <p class="qs-lead">Somos una empresa familiar que lleva más de 30 años acompañando a niños y jóvenes en su aprendizaje del inglés. Creemos en la educación de calidad, en el valor de las personas y en la importancia de conocer, escuchar y cuidar a cada familia.</p>
           <a href="#contacto" class="btn-primary" data-cta-service="orientacion" data-cta="porque-hero">Pedir orientación <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+        <div class="qs-team">
+          <ul aria-label="El equipo de Interlanguage"><li><img src="images/equipo/equipo-1-320.webp" srcset="images/equipo/equipo-1-160.webp 160w, images/equipo/equipo-1-320.webp 320w" sizes="(max-width:600px) 110px, 168px" width="168" height="168" alt="" decoding="async"><span>Montse</span></li><li><img src="images/equipo/equipo-2-320.webp" srcset="images/equipo/equipo-2-160.webp 160w, images/equipo/equipo-2-320.webp 320w" sizes="(max-width:600px) 110px, 168px" width="168" height="168" alt="" decoding="async"><span>Ana</span></li><li><img src="images/equipo/equipo-3-320.webp" srcset="images/equipo/equipo-3-160.webp 160w, images/equipo/equipo-3-320.webp 320w" sizes="(max-width:600px) 110px, 168px" width="168" height="168" alt="" decoding="async"><span>Jaime</span></li></ul>
+          <p>Somos una empresa familiar</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 2 · NUESTRA HISTORIA (datos que dio Jaime el 12-11-2026: la fundadora montó Interlanguage con 24 años y estudió en Estados Unidos) -->
-  <section class="who-section who-story">
+  <!-- 2 · NUESTRA HISTORIA (datos de Jaime: Montse estudió el bachillerato en Estados Unidos y creó Interlanguage con 24 años). No usar «fundadora». -->
+  <section class="qs-sec">
     <div class="container">
-      <div class="who-sec-head reveal">
+      <div class="qs-head reveal">
         <span class="eyebrow">Nuestra historia</span>
         <h2>Una historia familiar, una vocación compartida</h2>
       </div>
-      <ol class="who-steps reveal">
-        <li><span class="who-step-k">Los comienzos</span><h3>El valor de estudiar fuera</h3><p>La experiencia de nuestra fundadora en Estados Unidos le permite descubrir el valor del inglés y las oportunidades que ofrece una educación internacional.</p></li>
-        <li><span class="who-step-k">El nacimiento</span><h3>Nace Interlanguage</h3><p>Con tan solo 24 años, funda Interlanguage con una idea clara: enseñar inglés de calidad, con una atención cercana y personalizada a cada alumno.</p></li>
-        <li><span class="who-step-k">Hoy</span><h3>Nuevos horizontes, los mismos valores</h3><p>Más de 30 años después, una nueva generación se incorpora al proyecto familiar para seguir acompañando a nuestros alumnos, tanto en España como en el extranjero.</p></li>
-      </ol>
+      <ol class="qs-steps reveal"><li><span class="qs-step-n" aria-hidden="true">01</span><span class="qs-step-k">Los comienzos</span><h3>Todo empezó en Estados Unidos</h3><p>Montse estudió el bachillerato en Estados Unidos. Allí descubrió que vivir fuera es mucho más que estudiar en otro país: es convivir con gente de todo el mundo, ganar autonomía y atreverse a salir de lo conocido.</p></li><li><span class="qs-step-n" aria-hidden="true">02</span><span class="qs-step-k">El nacimiento</span><h3>Nace Interlanguage</h3><p>Con 24 años, Montse pone en marcha Interlanguage con una idea clara: enseñar inglés de calidad, con una atención cercana a cada alumno.</p></li><li><span class="qs-step-n" aria-hidden="true">03</span><span class="qs-step-k">Hoy</span><h3>Nuevos horizontes, los mismos valores</h3><p>Más de 30 años después, una nueva generación se incorpora al proyecto familiar para seguir acompañando a nuestros alumnos, tanto en España como en el extranjero.</p></li></ol>
     </div>
   </section>
 
-  <!-- 3 · CÓMO LO HACEMOS (solo hechos ya publicados en la web; incluye los de la antigua «Nuestra trayectoria») -->
-  <section class="who-section who-section--alt">
+  <!-- 3 · CÓMO LO HACEMOS (solo hechos ya publicados en la web; título + una línea, sin «burruño» de texto) -->
+  <section class="qs-sec qs-care">
     <div class="container">
-      <div class="who-sec-head reveal">
+      <div class="qs-head reveal">
         <span class="eyebrow">Cómo lo hacemos</span>
-        <h2>Lo que cuidamos en cada alumno</h2>
-        <p>Tenemos en cuenta su nivel de inglés, su curso y lo que busca la familia.</p>
+        <h2>Así acompañamos a cada alumno</h2>
+        <p>Sea cual sea el programa, hay cosas que hacemos siempre.</p>
       </div>
-      <ol class="who-ones who-ones--6">
-        <li class="reveal"><span class="who-n" aria-hidden="true">1</span><h3>Primero, conocer al alumno</h3><p>Antes de proponerte nada, hablamos contigo y conocemos al alumno: su nivel de inglés, su carácter y sus intereses.</p></li>
-        <li class="reveal"><span class="who-n" aria-hidden="true">2</span><h3>Profesores 100 % nativos</h3><p>Formados específicamente para enseñar a niños y jóvenes, no solo para hablar el idioma.</p></li>
-        <li class="reveal"><span class="who-n" aria-hidden="true">3</span><h3>Grupos pensados para hablar</h3><p>Grupos reducidos para que todos tengan tiempo real de hablar: el inglés como herramienta, no como un examen.</p></li>
-        <li class="reveal"><span class="who-n" aria-hidden="true">4</span><h3>De los 3 a los 18 años</h3><p>Un programa para cada etapa, con el mismo método.</p></li>
-        <li class="reveal"><span class="who-n" aria-hidden="true">5</span><h3>Seguimos cómo avanza</h3><p>Seguimos su evolución curso a curso y te mantenemos cerca del proceso.</p></li>
-        <li class="reveal"><span class="who-n" aria-hidden="true">6</span><h3>Una persona de referencia</h3><p>Os explicamos quién atiende vuestra consulta y qué acompañamiento incluye el programa.</p></li>
-      </ol>
+      <ol class="qs-care-grid reveal"><li><span class="qs-care-n" aria-hidden="true">1</span><h3>Primero, le conocemos</h3><p>Su nivel, su carácter y sus intereses, antes de proponer nada.</p></li><li><span class="qs-care-n" aria-hidden="true">2</span><h3>Profesores 100&nbsp;% nativos</h3><p>Formados para enseñar a niños y jóvenes.</p></li><li><span class="qs-care-n" aria-hidden="true">3</span><h3>Grupos para hablar</h3><p>Reducidos, para que todos hablen de verdad.</p></li><li><span class="qs-care-n" aria-hidden="true">4</span><h3>De los 3 a los 18 años</h3><p>Un programa para cada etapa, con el mismo método.</p></li><li><span class="qs-care-n" aria-hidden="true">5</span><h3>Seguimos su avance</h3><p>Curso a curso, y os mantenemos al tanto.</p></li><li><span class="qs-care-n" aria-hidden="true">6</span><h3>Una persona de referencia</h3><p>Sabéis quién atiende vuestra consulta.</p></li></ol>
     </div>
   </section>
 
-  <!-- 4 · CÓMO AYUDAMOS A ELEGIR -->
-  <section class="who-section">
-    <div class="container who-pick">
-      <div class="who-sec-head reveal">
+  <!-- 4 · CÓMO AYUDAMOS A ELEGIR: índice de programas -->
+  <section class="qs-sec">
+    <div class="container">
+      <div class="qs-head reveal">
         <span class="eyebrow">Te ayudamos a elegir</span>
         <h2>No hace falta que sepas qué programa necesitas</h2>
         <p>Cuéntanos la edad de tu hijo o hija y qué buscáis. Te explicamos qué opciones encajan y por qué, sin compromiso.</p>
       </div>
-      <ul class="who-routes reveal">
-        <li><a href="#servicio-campamentos" data-jump-service="campamentos"><strong>Campamentos de verano en Madrid</strong><span>Próximas fechas por confirmar</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-        <li><a href="#servicio-extraescolar" data-jump-service="extraescolar"><strong>Inglés extraescolar en el colegio</strong><span>Durante el curso escolar</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-        <li><a href="#servicio-verano-extranjero" data-jump-service="verano-extranjero"><strong>Campamentos de verano en el extranjero</strong><span>8–17 años · Escocia e Inglaterra</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-        <li><a href="#servicio-extranjero" data-jump-service="extranjero"><strong>Año o trimestre escolar en el extranjero</strong><span>De 9 a 18 años · Reino Unido, Irlanda, Estados Unidos y Canadá</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-      </ul>
+      <ul class="qs-routes reveal"><li><a href="#servicio-campamentos" data-jump-service="campamentos"><strong>Campamentos de verano en Madrid</strong><span>Próximas fechas por confirmar</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="#servicio-extraescolar" data-jump-service="extraescolar"><strong>Inglés extraescolar en el colegio</strong><span>Durante el curso escolar</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="#servicio-verano-extranjero" data-jump-service="verano-extranjero"><strong>Campamentos de verano en el extranjero</strong><span>8–17 años · Escocia e Inglaterra</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="#servicio-extranjero" data-jump-service="extranjero"><strong>Año o trimestre escolar en el extranjero</strong><span>De 9 a 18 años · Reino Unido, Irlanda, Estados Unidos y Canadá</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul>
     </div>
   </section>
 
-  <section class="ext-cierre">
-    <div class="container ext-cierre-inner reveal">
+  <!-- 5 · CIERRE en marino con el equipo (no en burdeos) -->
+  <section class="qs-close">
+    <div class="container reveal">
+      <ul class="qs-close-team" aria-hidden="true"><li><img src="images/equipo/equipo-1-320.webp" srcset="images/equipo/equipo-1-160.webp 160w, images/equipo/equipo-1-320.webp 320w" sizes="64px" width="64" height="64" alt="" decoding="async"></li><li><img src="images/equipo/equipo-2-320.webp" srcset="images/equipo/equipo-2-160.webp 160w, images/equipo/equipo-2-320.webp 320w" sizes="64px" width="64" height="64" alt="" decoding="async"></li><li><img src="images/equipo/equipo-3-320.webp" srcset="images/equipo/equipo-3-160.webp 160w, images/equipo/equipo-3-320.webp 320w" sizes="64px" width="64" height="64" alt="" decoding="async"></li></ul>
       <h2>¿Hablamos de tu hijo o tu hija?</h2>
       <p>Cuéntanos su edad, su nivel y qué buscáis. Una persona del equipo se pone en contacto contigo, sin compromiso.</p>
-      <a href="#contacto" class="btn-primary" data-cta-service="orientacion" data-cta="porque-cierre">Pedir orientación</a>
+      <a href="#contacto" class="btn-primary" data-cta-service="orientacion" data-cta="porque-cierre">Pedir orientación <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
   </section>
 </div>
