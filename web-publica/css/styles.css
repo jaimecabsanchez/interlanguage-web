@@ -139,6 +139,7 @@ picture{display:contents;}
     .mega-item{min-height:44px; justify-content:center; padding:0; border-radius:0;}
     .mega-item strong{font-size:.9rem;}
     .nav-dropdown .mega-item:focus-visible{background:none;}
+    .nav-links > a.nav-ext-top{display:none;}   /* «Estudiar en el extranjero» ya sale en la lista de programas */
   }
   @media (max-width:1024px){
     .nav-links{position:fixed; top:var(--header-h); left:0; right:0; background:var(--white); flex-direction:column; align-items:stretch; padding:16px 24px 24px; gap:8px; max-height:calc(100svh - var(--header-h)); overflow-y:auto; overscroll-behavior:contain; box-shadow:var(--shadow-3); transform:translateY(-140%); visibility:hidden; transition:transform .25s ease, visibility .25s ease; z-index:150;}
