@@ -118,23 +118,28 @@
         { v: t('8–9 años', '8–9 years old'), big: '8–9' }, { v: t('10–13 años', '10–13 years old'), big: '10–13' }, { v: t('14–17 años', '14–17 years old'), big: '14–17' } ] },
       { label: t('Fechas', 'Dates'), t: t('¿Cuándo podría ir y cuánto tiempo?', 'When could they go, and for how long?'), hint: t('Fechas de 2027', '2027 dates'), parts: [
         { k: 'periodo', t: t('¿Qué parte del verano?', 'Which part of the summer?'), multi: true, cols: 4, o: [
-          { v: t('Finales de junio', 'Late June'), cap: t('Desde el 27 de junio', 'From 27 June') }, { v: t('Julio', 'July'), cap: t('En los cuatro colegios', 'At all four schools') },
-          { v: t('Agosto', 'August'), cap: t('Hasta el 15 de agosto', 'Until 15 August') }, { v: t('Somos flexibles', 'We are flexible'), cap: t('Cualquier fecha', 'Any dates'), solo: true } ] },
+          { v: t('Finales de junio', 'Late June'), cap: t('En algunos programas, desde el 27 de junio', 'Some programmes, from 27 June') }, { v: t('Julio', 'July'), cap: t('En todos los programas', 'All programmes') },
+          { v: t('Agosto', 'August'), cap: t('En algunos, hasta el 15 de agosto', 'Some, until 15 August') }, { v: t('Somos flexibles', 'We are flexible'), cap: t('Cualquier fecha', 'Any dates'), solo: true } ] },
         { k: 'semanas', t: t('¿Cuántas semanas?', 'How many weeks?'), cols: 5, segOf: 4, o: [
           { v: t('1 semana', '1 week'), seg: 1 }, { v: t('2 semanas', '2 weeks'), seg: 2 }, { v: t('3 semanas', '3 weeks'), seg: 3 }, { v: t('4 semanas', '4 weeks'), seg: 4 }, { v: t('Aún no lo sabemos', 'Not sure yet'), seg: 0 } ] } ] },
-      { k: 'programa', label: t('Programa', 'Programme'), t: t('¿Qué programa de inglés os interesa?', 'Which English programme interests you?'), cols: 3, when: function(A){ return (A.edad || [])[0] === t('14–17 años', '14–17 years old'); }, o: [
-        { v: t('Inglés general', 'General English'), cap: t('Para todos · 15 h de inglés a la semana', 'For everyone · 15 hours of English a week') },
-        { v: t('Inglés y liderazgo', 'English and leadership'), cap: t('Nivel B1 o superior · en Dollar Academy', 'B1 level or above · at Dollar Academy') },
-        { v: t('No lo sabemos', 'We are not sure'), cap: t('Os lo explicamos', 'We will explain') } ] },
-      /* pregunta a los padres: qué quieren para su hijo (las tardes son de actividades; algunas, con suplemento) */
-      { k: 'buscan', label: t('Lo que buscáis', 'What you want'), t: t('Además del inglés, ¿qué os gustaría para vuestro hijo este verano?', 'Besides English, what would you like for your child this summer?'), hint: t('Las tardes son de actividades. Podéis elegir varias.', 'Afternoons are for activities. You can choose more than one.'), multi: true, cols: 3, o: [
-        { v: t('Que haga deporte cada día', 'Sport every day'), img: 'internacional/ext-gal-tenis-520.webp' },
-        { v: t('Que viva aventuras al aire libre', 'Outdoor adventures'), img: 'internacional/campamento-extranjero-kayak-470.webp' },
-        { v: t('Que haga amigos de todo el mundo', 'Friends from all over the world'), img: 'internacional/extranjero-grupo-480.webp' },
-        { v: t('Que gane autonomía y confianza', 'Independence and confidence'), img: 'internacional/extranjero-surf-480.webp' },
-        { v: t('Que desarrolle su creatividad', 'Creativity'), img: 'internacional/ext-gal-arte-520.webp' },
-        { v: t('Que descubra el país y su cultura', 'Discovering the country and its culture'), img: 'internacional/ext-hero-castillo-640.webp' },
-        { v: t('Que refuerce aún más su inglés', 'Even more English'), img: 'internacional/ext-gal-teatro-520.webp', sup: t('Suplemento', 'Supplement') },
+      /* tipo de programa (18-12-2026): los seis de la página; «Me interesa este programa» lo deja marcado (id, vía mount.ilPreset en js/verano.js) */
+      { k: 'programa', label: t('Programa', 'Programme'), t: t('¿Qué tipo de programa os atrae?', 'Which kind of programme appeals to you?'), hint: t('Podéis elegir varios. Si dudáis, os orientamos.', 'You can choose more than one. If you are unsure, we will advise you.'), multi: true, cols: 3, o: [
+        { id: 'ingles', v: t('Inglés e inmersión', 'English and immersion'), cap: t('8–17 años', 'Ages 8–17') },
+        { id: 'liderazgo', v: t('Inglés y liderazgo', 'English and leadership'), cap: t('14–17 años · nivel B1 o superior', 'Ages 14–17 · B1 level or above') },
+        { id: 'academico', v: t('Académico y preuniversitario', 'Academic and pre-university'), cap: t('10–17 años · inglés avanzado', 'Ages 10–17 · advanced English') },
+        { id: 'aventura', v: t('Aventura y naturaleza', 'Adventure and the outdoors'), cap: t('8–16 años', 'Ages 8–16') },
+        { id: 'musica', v: t('Música', 'Music'), cap: t('Piano · 10–17 años', 'Piano · ages 10–17') },
+        { id: 'deporte', v: t('Ciencia del deporte', 'Sports science'), cap: t('14–17 años', 'Ages 14–17') },
+        { v: t('Aún no lo sabemos', 'We are not sure yet'), cap: t('Os ayudamos a elegir', 'We will help you choose'), solo: true } ] },
+      /* pregunta a los padres: qué quieren para su hijo (fotos distintas de las de la página) */
+      { k: 'buscan', label: t('Lo que buscáis', 'What you want'), t: t('Además del inglés, ¿qué os gustaría para vuestro hijo este verano?', 'Besides English, what would you like for your child this summer?'), hint: t('Nos ayuda a afinar las propuestas. Podéis elegir varias.', 'It helps us fine-tune our suggestions. You can choose more than one.'), multi: true, cols: 3, o: [
+        { v: t('Que haga deporte cada día', 'Sport every day'), img: 'verano/vx-q-tenis-520.webp' },
+        { v: t('Que viva aventuras al aire libre', 'Outdoor adventures'), img: 'verano/vx-q-orientacion-520.webp' },
+        { v: t('Que haga amigos de todo el mundo', 'Friends from all over the world'), img: 'verano/vx-q-noria-520.webp' },
+        { v: t('Que gane autonomía y confianza', 'Independence and confidence'), img: 'verano/vx-q-montana-520.webp' },
+        { v: t('Que desarrolle su creatividad', 'Creativity'), img: 'verano/vx-q-arte-520.webp' },
+        { v: t('Que descubra el país y su cultura', 'Discovering the country and its culture'), img: 'verano/vx-q-castillo-520.webp' },
+        { v: t('Que refuerce aún más su inglés', 'Even more English'), img: 'verano/vx-q-grupo-520.webp' },
         { v: t('Que practique golf o hípica', 'Golf or horse riding'), img: 'internacional/ext-duo-golf-430.webp', sup: t('Suplemento', 'Supplement') },
         { v: t('Que lo decida él o ella allí', 'Let them decide there'), thumbIc: true, solo: true } ] },
       { type: 'final', label: t('Vuestros datos', 'Your details'),
@@ -144,11 +149,18 @@
         fields: [F_NOMBRE, F_EMAIL, F_TEL_OPT,
           { id: 'C', k: 'comentarios', name: 'message', area: true, label: t('Comentarios', 'Comments'), opt: true, fold: t('Añadir un comentario (nivel de inglés, si viaja con un hermano o un amigo…)', 'Add a comment (English level, travelling with a sibling or a friend…)'), ph: t('Nivel de inglés, si viaja con un hermano o un amigo, dudas…', 'English level, travelling with a sibling or a friend, questions…') } ] }
     ],
+    /* aviso sobre los pasos cuando se llega desde «Me interesa este programa» (js/verano.js) */
+    note: function(A, V){
+      if (!A.desde || (A.programa || []).indexOf(A.desde) < 0) return '';
+      var i = -1; V.forEach(function(s, j){ if (s.k === 'programa') i = j; });
+      return '<p class="rx-from" role="status"><span>' + t('Programa que os interesa', 'Programme you are interested in') + '</span> <b>' + A.programa.map(esc).join(' · ') + '</b>' +
+        (i >= 0 ? ' <button type="button" data-go="' + i + '">' + t('Cambiar', 'Change') + '</button>' : '') + '</p>';
+    },
     payload: function(A, C){
       var L = function(k){ return (A[k] || []).join(' · '); };
       return { form: 'consulta', subject: 'Orientación · Campamentos de verano en el extranjero — ' + C.nombre, fields: {
         form_type: 'lead', service: 'verano-extranjero', recorrido: 'cuestionario-campamentos-extranjero',
-        serviceExtra: 'Fechas: ' + L('periodo') + ' · Semanas: ' + L('semanas') + (A.programa && A.programa.length ? ' · Programa: ' + L('programa') : ''),
+        serviceExtra: 'Fechas: ' + L('periodo') + ' · Semanas: ' + L('semanas') + (A.programa && A.programa.length ? ' · Programa: ' + L('programa') : '') + (A.desde ? ' · Llega desde «Me interesa este programa»: ' + A.desde : ''),
         studentAge: L('edad'),
         message: 'Lo que buscan: ' + L('buscan') + '\nComentarios: ' + (C.comentarios || '—'),
         fullName: C.nombre, email: C.email, phone: C.telefono || '', contactPreference: C.telefono ? 'Teléfono o correo' : 'Correo', rgpd: '1', comunicaciones: 'No' } };
@@ -236,7 +248,7 @@
       if (sent) return;
       clean();
       var V = vis(); step = Math.max(0, Math.min(step, V.length - 1));
-      var s = V[step], h = bar(V) + '<div class="qz-step' + (dir < 0 ? ' is-back' : '') + (still ? ' rx-still' : '') + '">';
+      var s = V[step], h = bar(V) + (cfg.note ? cfg.note(A, V) : '') + '<div class="qz-step' + (dir < 0 ? ' is-back' : '') + (still ? ' rx-still' : '') + '">';
       if (s.type !== 'final') {
         h += '<div class="qz-q"><h3 tabindex="-1">' + s.t + '</h3>' + (s.parts ? (s.hint ? '<small>' + s.hint + '</small>' : '') : '<small>' + (s.hint || (s.multi ? t('Podéis elegir varias', 'You can choose more than one') : t('Elegid una', 'Choose one'))) + '</small>') + '</div>';
         h += s.parts ? s.parts.map(partHTML).join('') : tilesHTML(s, get(s.k));
@@ -296,6 +308,14 @@
       send({ form: p.form, fields: Object.assign(p.fields, { website: $('#' + pre + 'W', mount).value }), subject: p.subject, btn: $('.rx-send', mount), alert: $('.rx-alert', mount), hp: $('#' + pre + 'W', mount), shownAt: finalAt,
         onOk: function(){ sent = true; drop(cfg.store); mount.innerHTML = cfg.thanks(A, C); var hh = $('h3', mount); if (hh) hh.focus({ preventScroll: true }); toTop(mount); } });
     });
+    /* marca una respuesta desde fuera del cuestionario (por id u opción), sin cambiar de paso */
+    mount.ilPreset = function(k, id){
+      var d = DEF[k]; if (sent || !d) return;
+      var o = d.o.filter(function(x){ return x.id === id || x.v === id; })[0]; if (!o) return;
+      if (get(k).indexOf(o.v) < 0) toggle(k, o.v);
+      A.desde = o.v;
+      save(); still = true; draw(false);
+    };
     draw(false);
   }
 
