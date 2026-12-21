@@ -888,3 +888,79 @@
   .x2 #ext-cmp .cx-c.is-fit p{font-size:1.0625rem;}
   .x2 #ext-cmp .cx-prac{margin-top:18px; padding:0;}
 }
+
+/* =====================================================================
+   Destinos como fichas, al estilo de «Campamentos de verano en el extranjero» (propuesta del 18-12-2026).
+   Reutiliza las fichas y paneles .vx2-mod-* de css/verano.css; las pestañas, «Anterior / Siguiente» y los puntos
+   los pinta js/verano.js. «Me interesa este destino» marca el país en el cuestionario (window.ilExtQuiz.choose).
+   El comparador queda plegado debajo (details#ext-cmp-box).
+   ===================================================================== */
+.x2 #ext-destinos .vx2-mod-index{grid-template-columns:repeat(4,minmax(0,1fr));}
+.x2 #ext-destinos .vx2-mod-tt strong{font-size:1.25rem;}
+.x2 #ext-destinos .vx2-mod{align-items:center; gap:64px;}
+.x2 #ext-destinos .vx2-mod-ph{aspect-ratio:4/3.4;}
+.x2 #ext-destinos .vx2-mod-txt{max-width:460px;}
+.x2 #ext-destinos .vx2-mod h3{margin-bottom:16px;}
+.x2 #ext-destinos .vx2-mod-lead{font-size:1.1rem; margin-bottom:28px;}
+/* tres datos en una fila, sin cajas */
+.x2 .xd-facts{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px 28px; margin:0 0 28px;}
+.x2 .xd-facts div{min-width:0;}
+.x2 .xd-facts dt{font-size:.72rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-soft);}
+.x2 .xd-facts dd{margin:4px 0 0; font-size:.98rem; line-height:1.35; font-weight:600; color:var(--navy);}
+.x2 #ext-destinos .vx2-mod-fit{margin-bottom:30px;}
+.x2 .xd-acts{display:flex; flex-wrap:wrap; align-items:center; gap:12px 24px;}
+.x2 .xd-guide{display:inline-flex; align-items:center; gap:7px; min-height:44px; font-size:.92rem; font-weight:700; color:var(--navy); text-decoration:underline; text-decoration-color:var(--line); text-underline-offset:4px;}
+.x2 .xd-guide svg{width:16px; height:16px; color:var(--accent); transition:transform .2s;}
+@media (hover:hover){ .x2 .xd-guide:hover{text-decoration-color:var(--accent);} .x2 .xd-guide:hover svg{transform:translateX(3px);} }
+.x2 #ext-destinos .vx2-mod-nav{margin-top:12px;}
+
+/* comparador plegado */
+.x2 .xd-cmp{margin-top:clamp(40px,5vw,64px);}
+.x2 .xd-cmp > summary{display:flex; align-items:center; justify-content:space-between; gap:18px 32px; padding:22px 26px; background:var(--ivory); border:1px solid var(--line); border-radius:var(--r-card); list-style:none; cursor:pointer; transition:border-color .2s;}
+.x2 .xd-cmp > summary::-webkit-details-marker{display:none;}
+.x2 .xd-cmp-t strong{display:block; font:600 clamp(1.3rem,2vw,1.6rem)/1.2 var(--font-display); color:var(--navy);}
+.x2 .xd-cmp-t span{display:block; margin-top:4px; font-size:.97rem; line-height:1.5; color:var(--ink-soft);}
+.x2 .xd-cmp-b{flex:none; display:inline-flex; align-items:center; gap:8px; min-height:46px; padding:0 20px; border:1.5px solid var(--navy); border-radius:var(--r-btn); font-size:.93rem; font-weight:700; color:var(--navy); transition:background-color .2s, color .2s;}
+.x2 .xd-cmp-b svg{width:18px; height:18px; transition:transform .25s;}
+.x2 .xd-cmp-close{display:none;}
+.x2 .xd-cmp[open] .xd-cmp-open{display:none;}
+.x2 .xd-cmp[open] .xd-cmp-close{display:inline;}
+.x2 .xd-cmp[open] .xd-cmp-b svg{transform:rotate(180deg);}
+.x2 .xd-cmp[open] > summary{margin-bottom:28px;}
+.x2 .xd-cmp > summary:focus-visible{outline:2px solid var(--accent); outline-offset:3px;}
+@media (hover:hover){ .x2 .xd-cmp > summary:hover{border-color:var(--navy);} .x2 .xd-cmp > summary:hover .xd-cmp-b{background:var(--navy); color:var(--white);} }
+
+/* «Así se vive la experiencia»: las pestañas, como botones unidos (igual que «Un día cualquiera» en campamentos) */
+.x2 #ext-vida .xv-tabs{display:flex; width:max-content; max-width:100%; margin:0 auto 28px; gap:4px; padding:4px; background:var(--ivory); border:1px solid var(--line); border-radius:var(--r-sm);}
+.x2 #ext-vida .xv-tab{min-height:46px; padding:10px 22px; border-radius:calc(var(--r-sm) - 3px); font:700 .98rem/1.2 var(--font-body); color:var(--navy); transition:background-color .2s, color .2s;}
+.x2 #ext-vida .xv-tab::after{display:none;}
+.x2 #ext-vida .xv-tab[aria-current="true"]{background:var(--navy); color:var(--white);}
+@media (hover:hover){ .x2 #ext-vida .xv-tab:not([aria-current="true"]):hover{background:var(--white); color:var(--accent);} }
+
+/* cuestionario: destino elegido desde «Me interesa este destino» */
+.x2 #ext-encaje .rx-from{display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; margin:0 0 18px; padding:12px 16px; background:var(--ivory); border-left:3px solid var(--accent); border-radius:var(--r-sm); font-size:.92rem; line-height:1.4; color:var(--ink-soft);}
+.x2 #ext-encaje .rx-from b{color:var(--navy); font-weight:700;}
+.x2 #ext-encaje .rx-from button{margin-left:auto; min-height:36px; padding:0 4px; background:none; border:0; font-size:.88rem; font-weight:700; color:var(--accent); text-decoration:underline; text-underline-offset:3px; cursor:pointer;}
+
+@media (max-width:1100px){ .x2 #ext-destinos .vx2-mod{gap:40px;} }
+@media (max-width:900px) and (min-width:701px){
+  .x2 #ext-destinos .vx2-mod-index{grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:14px;}
+  .x2 #ext-destinos .vx2-mod-txt{max-width:none;}
+}
+@media (max-width:700px){
+  .x2 #ext-destinos .xd-swipe{display:block;}
+  .x2 #ext-destinos .vx2-mod-ph{aspect-ratio:3/2;}
+  .x2 #ext-destinos .vx2-mod-tt strong{font-size:1.12rem;}
+  .x2 #ext-destinos .vx2-mod-lead{font-size:1rem; margin-bottom:20px;}
+  .x2 #ext-destinos .vx2-mod{gap:0; align-items:stretch;}
+  .x2 .xd-facts{grid-template-columns:1fr 1fr; gap:12px 16px; margin-bottom:20px;}
+  .x2 .xd-facts div:nth-child(3){grid-column:1 / -1;}
+  .x2 .xd-facts dd{font-size:.92rem;}
+  .x2 #ext-destinos .vx2-mod-fit{margin-bottom:20px;}
+  .x2 .xd-acts{flex-direction:column; align-items:stretch; gap:4px;}
+  .x2 .xd-guide{justify-content:center;}
+  .x2 .xd-cmp > summary{flex-direction:column; align-items:stretch; padding:18px;}
+  .x2 .xd-cmp-b{justify-content:center;}
+  .x2 #ext-vida .xv-tabs{display:grid; grid-template-columns:1fr 1fr; width:100%;}
+  .x2 #ext-vida .xv-tab{padding:10px 8px;}
+}

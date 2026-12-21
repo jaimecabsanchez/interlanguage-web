@@ -198,7 +198,8 @@ var IL_TR = IL_EN ? {
 "Crecer": "Grow",
 "Alumna tocando el piano con su profesora": "A girl playing the piano with her teacher",
 "Alumnos tocando en una orquesta": "Pupils playing in an orchestra",
-"Orquesta": "Orchestra"
+"Orquesta": "Orchestra",
+"Destino que os interesa": "Destination you are interested in"
 } : {};
 function IL_T(s){ return IL_TR[s] || s; }
 /* «Estudiar en el extranjero» · diseño v2 (14-11-2026). Sin librerías.
@@ -307,6 +308,8 @@ function IL_T(s){ return IL_TR[s] || s; }
     '<path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z"/>'
   ];
   var ki = function(i){ return '<svg viewBox="0 0 24 24" aria-hidden="true">' + KI[i] + '</svg>'; };
+  /* el comparador está plegado (details#ext-cmp-box): se abre solo si se llega a él desde una página de país (/?ir=ext-cmp) */
+  if (/[?&]ir=ext-cmp(&|$)/.test(location.search)) { var cbx = $('#ext-cmp-box', root); if (cbx) cbx.open = true; }
   var cmp = $('#ext-cmp', root), tb = $('#cmpTable', root), sa = $('#cmpA', root), sb = $('#cmpB', root);
   if (cmp && tb && sa && sb) {
     var S = { a: 'uk', b: 'ie' }, prac = false, more = {};
@@ -631,20 +634,26 @@ function IL_T(s){ return IL_TR[s] || s; }
       return '<li><span class="qz-sum-k">' + q.label + '</span><span class="qz-sum-v">' + vals.map(function(v){ return '<span>' + esc(v) + '</span>'; }).join('') + extra + '</span><button type="button" class="qz-sum-edit" data-go="' + i + '" aria-label="' + IL_T('Cambiar: ') + q.label + '">' + IL_T('Cambiar') + '</button></li>';
     }).join('') + '</ol></aside>';
   }
+  /* destino elegido con «Me interesa este destino» (fichas de destinos): aviso arriba, mientras siga marcado */
+  function note(){
+    if (!A.desde || A.destinos.indexOf(A.desde) < 0) return '';
+    var di = 0; Q.forEach(function(q, i){ if (q.k === 'destinos') di = i; });
+    return '<p class="rx-from" role="status"><span>' + IL_T('Destino que os interesa') + '</span> <b>' + esc(A.desde) + '</b> <button type="button" data-go="' + di + '">' + IL_T('Cambiar') + '</button></p>';
+  }
   function draw(focus){
     if (sent) return;
     var cls = 'qz-step' + (dir < 0 ? ' is-back' : '');
     if (step < Q.length) {
       var q = Q[step];
       var tcls = 'tiles' + (q.cols === 4 ? ' tiles--4' : q.cols === 5 ? ' tiles--5' : '');
-      qz.innerHTML = bar() + '<div class="' + cls + '"><div class="qz-q"><h3 tabindex="-1">' + q.t + '</h3><small>' + (q.multi ? IL_T('Podéis elegir varias') : IL_T('Elegid una')) + '</small></div>' +
+      qz.innerHTML = bar() + note() + '<div class="' + cls + '"><div class="qz-q"><h3 tabindex="-1">' + q.t + '</h3><small>' + (q.multi ? IL_T('Podéis elegir varias') : IL_T('Elegid una')) + '</small></div>' +
         '<div class="' + tcls + '" role="group" aria-label="' + esc(q.t) + '">' + q.o.map(function(o){ return tile(q, o); }).join('') + '</div>' +
         (q.k === 'objetivos' ? chips() : '') + (q.k === 'duracion' ? startChips() : '') +
         '<div class="qz-nav"><button type="button" class="qz-back" data-act="back"' + (step ? '' : ' disabled') + '>' + BACK + IL_T('Anterior') + '</button>' +
         '<button type="button" class="btn-primary qz-next" data-act="next"' + (ready(q) ? '' : ' disabled') + '>' + IL_T('Siguiente') + ' ' + ARROW + '</button></div>' + callFoot() + '</div>';
     } else {
       finalShownAt = Date.now();
-      qz.innerHTML = bar() + '<div class="' + cls + '"><div class="qz-q qz-q--final"><h3 tabindex="-1">' + IL_T('Ya conocemos un poco mejor lo que estáis buscando') + '</h3><p>' + IL_T('Dejadnos vuestros datos y os preparamos una primera orientación.') + '</p></div>' +
+      qz.innerHTML = bar() + note() + '<div class="' + cls + '"><div class="qz-q qz-q--final"><h3 tabindex="-1">' + IL_T('Ya conocemos un poco mejor lo que estáis buscando') + '</h3><p>' + IL_T('Dejadnos vuestros datos y os preparamos una primera orientación.') + '</p></div>' +
         '<div class="qz-final">' + summary() +
         '<form id="qzForm" novalidate><div class="fgrid">' +
           '<div class="field full" data-f="nombre"><label for="qN">' + IL_T('Nombre del padre, madre o tutor') + '</label><input id="qN" name="fullName" autocomplete="name" required aria-describedby="qNe" value="' + esc(C.nombre) + '"><span class="err" id="qNe">' + IL_T('Escribid vuestro nombre.') + '</span></div>' +
@@ -845,7 +854,8 @@ function IL_T(s){ return IL_TR[s] || s; }
   }
 
   /* ---------- texto que recibe Interlanguage ---------- */
-  function extraLine(){ return 'Cuestionario «¿Qué colegio podría encajar?» · Estancia: ' + list('estancia') + ' · Destinos: ' + list('destinos') + ' · Duración: ' + list('duracion') + ' · Inicio: ' + (list('inicio') || '—'); }
+  function extraLine(){ return 'Cuestionario «¿Qué colegio podría encajar?» · Estancia: ' + list('estancia') + ' · Destinos: ' + list('destinos') + ' · Duración: ' + list('duracion') + ' · Inicio: ' + (list('inicio') || '—') +
+    (A.desde && A.destinos.indexOf(A.desde) >= 0 ? ' · Llega desde «Me interesa este destino»: ' + A.desde : ''); }
   function messageText(){
     return 'Objetivos: ' + list('objetivos') +
       (talents().length ? '\nIntereses: ' + talents().join(', ') : '') +
@@ -936,7 +946,18 @@ function IL_T(s){ return IL_TR[s] || s; }
     A.destinos = qd.o.filter(function(o){ return o.flag && keys.indexOf(o.flag) >= 0; }).map(function(o){ return o.v; });
     save(); draw(false);
   }
-  window.ilExtQuiz = { preset: preset, reset: function(){ forget(); A = { edad: [], objetivos: [], estancia: [], destinos: [], duracion: [], inicio: [] }; I = []; openCom = false; C = { nombre: '', email: '', telefono: '', inicio: '', comentarios: '', privacidad: false }; step = 0; sent = false; after = ''; draw(false); } };
+  /* desde las fichas de destinos: «Me interesa este destino» deja ese país marcado (sin quitar otros que ya hubierais elegido) */
+  function choose(flag){
+    if (sent) return;
+    var qd = Q.filter(function(q){ return q.k === 'destinos'; })[0]; if (!qd) return;
+    var o = qd.o.filter(function(x){ return x.flag === flag; })[0]; if (!o) return;
+    var solos = qd.o.filter(function(x){ return x.solo; }).map(function(x){ return x.v; });
+    A.destinos = A.destinos.filter(function(v){ return solos.indexOf(v) < 0; });
+    if (A.destinos.indexOf(o.v) < 0) A.destinos.push(o.v);
+    A.desde = o.v;
+    save(); draw(false);
+  }
+  window.ilExtQuiz = { preset: preset, choose: choose, reset: function(){ forget(); A = { edad: [], objetivos: [], estancia: [], destinos: [], duracion: [], inicio: [] }; I = []; openCom = false; C = { nombre: '', email: '', telefono: '', inicio: '', comentarios: '', privacidad: false }; step = 0; sent = false; after = ''; draw(false); } };
   draw(false);
 })();
 

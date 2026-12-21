@@ -246,4 +246,16 @@ Publicación: Netlify usa `netlify.toml` (`publish = "web-publica"`). Si se sube
 - «Me interesa este programa» (`[data-vx-prog]`) marca ese tipo en el cuestionario (`mount.ilPreset` en `recorridos.js`, guarda `A.desde`), baja a `#vext-encaje` y el cuestionario enseña arriba «Programa que os interesa: … · Cambiar» (`cfg.note`). El envío añade a «serviceExtra» «Llega desde «Me interesa este programa»: …». El CTA de la portada es «Encontrar su campamento ideal» (pedido por Jaime).
 - Fotos en `images/verano/` (`vx-*`), solo de fotos autorizadas de las carpetas internas: `python3 scripts/generar-fotos-verano-extranjero.py`. No reutilizar en «Estudiar en el extranjero»; evitar fotos con logotipos o marcas visibles.
 - EN: los textos están en `scripts/traduccion-en/fixes.json`. No regenerar `index-en.html` entero (pisa ediciones a mano): se generó aparte y se copió solo esta vista.
-- Versiones: `verano.css?v=2`, `verano.js?v=2`, `recorridos.js?v=6`.
+- Versiones: `verano.css?v=2`, `verano.js?v=3`, `recorridos.js?v=6`.
+
+## Estudiar en el extranjero · destinos al estilo de campamentos (propuesta del 18-12-2026, sin publicar hasta que Jaime la apruebe)
+- En `#ext-destinos`, las cuatro tarjetas con vídeo pasan a fichas que se pulsan (las mismas `.vx2-mod-*` de `css/verano.css`, pintadas por `js/verano.js`, que ahora recorre las dos vistas): país, foto (las de las páginas de país: `ext-uk-balcon`, `ext-ie-escalera`, `ext-us-aula`, `ext-ca-campus`), tres datos, «Encaja si…» (Jaime pidió menos texto: «Lo mejor» y «A tener en cuenta» quedan en la guía de cada país), «Me interesa este destino» y «Guía completa de…». Todos los textos salen de las fichas de país que ya estaban (`#ext-opciones`): no añadir datos sin fuente.
+- «Me interesa este destino» (`[data-xd-dest]` = uk|ie|us|ca) llama a `window.ilExtQuiz.choose`: marca el país (sin quitar otros), guarda `A.desde`, el cuestionario enseña «Destino que os interesa: … · Cambiar» y la consulta añade «Llega desde «Me interesa este destino»: …».
+- El comparador sigue igual, pero plegado en `details#ext-cmp-box`; se abre solo al llegar con `/?ir=ext-cmp` desde una página de país.
+- «Así se vive la experiencia»: las pestañas, como botones unidos (estilos al final de `css/extranjero.css`).
+- Versiones: `extranjero.css?v=31`, `extranjero.js?v=21` (también en las ocho páginas de país).
+
+## Inglés extraescolar · reorganización (propuesta del 18-12-2026, sin publicar hasta que Jaime la apruebe)
+- Jaime: los alumnos van **por nivel de inglés**, no «un club por etapa»; y el horario no lleva el nombre del colegio. El precio sí sigue acotado al Colegio Sagrado Corazón (es lo que confirma el folleto).
+- Vista `#view-service-extraescolar`: portada con cuatro datos en una banda (`.xe-facts`), «Así es una clase» como lista numerada, «Nuestros clubs» sin tarjetas y el aviso de programas internacionales al final. Estilos en `css/extraescolar.css?v=1` (solo en `index.html` e `index-en.html`). Mismos textos que antes: no se añadieron datos.
+- Foto: sigue la de siempre hasta tener fotos reales de clase (Jaime no quiere las generadas con IA); se dejan en `images/nuevas/`.

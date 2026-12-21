@@ -1,11 +1,13 @@
 /* Campamentos de verano en el extranjero (rediseño del 18-12-2026): pestañas de «Seis formas de vivir el verano»
    (con «anterior / siguiente» en escritorio y puntos en móvil) y de «Un día cualquiera», y «Me interesa este programa»,
    que marca ese tipo de programa en el cuestionario (js/recorridos.js, mount.ilPreset).
-   Sin JS, todo el contenido queda visible uno debajo de otro. */
-(function(){
+   Sin JS, todo el contenido queda visible uno debajo de otro.
+   Desde el 18-12-2026 también pinta los destinos de «Estudiar en el extranjero» (#ext-destinos), con las mismas fichas;
+   allí «Me interesa este destino» marca el país en el cuestionario (window.ilExtQuiz.choose, en js/extranjero.js). */
+['view-service-verano-extranjero', 'view-service-extranjero'].forEach(function(id){
   'use strict';
-  var root = document.getElementById('view-service-verano-extranjero');
-  if (!root) return;
+  var root = document.getElementById(id);
+  if (!root || !root.querySelector('.vx2-mod-index')) return;
   var EN = /^en/i.test(document.documentElement.lang || '');
   function t(es, en){ return EN ? en : es; }
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -101,4 +103,9 @@
     var q = root.querySelector('[data-rx="verano"]');
     if (q && typeof q.ilPreset === 'function') q.ilPreset('programa', a.getAttribute('data-vx-prog'));
   });
-})();
+  /* «Me interesa este destino» (Estudiar en el extranjero): deja ese país marcado en el cuestionario */
+  root.addEventListener('click', function(e){
+    var a = e.target.closest('[data-xd-dest]'); if (!a) return;
+    if (window.ilExtQuiz && typeof window.ilExtQuiz.choose === 'function') window.ilExtQuiz.choose(a.getAttribute('data-xd-dest'));
+  });
+});
