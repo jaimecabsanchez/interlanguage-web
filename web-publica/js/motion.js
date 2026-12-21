@@ -7,8 +7,9 @@
   var html = document.documentElement;
   html.classList.add('mo-ready');
 
-  /* 4 · Fotos: las que no han llegado todavía se marcan y aparecen con un fundido al cargar. Las que ya están (la portada) no se tocan. */
-  [].forEach.call(root.querySelectorAll('img[loading="lazy"]'), function(img){
+  /* 4 · Fotos: las que no han llegado todavía se marcan y aparecen con un fundido al cargar. Las que ya están (la portada) no se tocan.
+     La foto de cabecera (fetchpriority="high") tampoco: es diferida solo para que la home no la descargue, y no debe aparecer con fundido. */
+  [].forEach.call(root.querySelectorAll('img[loading="lazy"]:not([fetchpriority="high"])'), function(img){
     if (img.complete && img.naturalWidth) return;
     img.setAttribute('data-mo-ld', '');
     var done = function(){ img.removeAttribute('data-mo-ld'); };
