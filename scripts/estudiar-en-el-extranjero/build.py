@@ -187,7 +187,7 @@ def picture(name, widths, alt, sizes, cls='', eager=False, pos=''):
     return ('<picture%s>' % (' class="%s"' % cls if cls else '') +
             ('<source type="image/avif" srcset="%s" sizes="%s">' % (ss('avif'), sizes) if avif else '') +
             '<source type="image/webp" srcset="%s" sizes="%s">' % (ss('webp'), sizes) +
-            '<img src="/images/internacional/%s-%d.webp" alt="%s" loading="%s" decoding="async"%s></picture>' % (name, mid, e(alt), 'eager' if eager else 'lazy', st))
+            '<img src="/images/internacional/%s-%d.webp" alt="%s" loading="%s" decoding="async"%s></picture>' % (name, mid, e(alt), 'eager" fetchpriority="high' if eager else 'lazy', st))
 
 
 def page(L, pz, body, title, desc, canon_es, canon_en, ld, destino=''):
