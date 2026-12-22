@@ -26,7 +26,7 @@ from contenido import RUTAS, ORDEN, SITE, C, GENERAL as G, PAISES as P, PAIS_COM
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 WP = os.path.join(ROOT, 'web-publica')
 PREVIEW = '--publicar' not in sys.argv
-CSS_V, JS_V = '1', '1'
+CSS_V, JS_V = '2', '1'
 SLUGS_ES = {'uk': 'reino-unido', 'ie': 'irlanda', 'ca': 'canada', 'us': 'estados-unidos'}
 
 

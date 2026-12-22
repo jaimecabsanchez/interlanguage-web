@@ -18,7 +18,6 @@
 .x2 .rx-trust{padding-top:12px; border-top:1px solid color-mix(in srgb, var(--white) 22%, transparent); font-size:.8125rem; font-weight:700; color:var(--white);}
 .x2 .rx-shell .qz{border-radius:0; box-shadow:none; padding:clamp(24px,3.2vw,44px);}
 .x2 .rx-still,.x2 .rx-still .qz-step{animation:none;}
-.x2 .rx-below{display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px 32px; margin-top:22px;}
 
 /* ---------- resumen (bajo la foto en escritorio; antes del botón en móvil) ---------- */
 .x2 .rx-sum[hidden]{display:none;}
