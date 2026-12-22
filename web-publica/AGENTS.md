@@ -260,3 +260,9 @@ Publicación: Netlify usa `netlify.toml` (`publish = "web-publica"`). Si se sube
 - Jaime: los alumnos van **por nivel de inglés**, no «un club por etapa»; y el horario no lleva el nombre del colegio. El precio sí sigue acotado al Colegio Sagrado Corazón (es lo que confirma el folleto).
 - Vista `#view-service-extraescolar`: portada con cuatro datos en una banda (`.xe-facts`), «Así es una clase» como lista numerada, «Nuestros clubs» sin tarjetas y el aviso de programas internacionales al final. Estilos en `css/extraescolar.css?v=1` (solo en `index.html` e `index-en.html`). Mismos textos que antes: no se añadieron datos.
 - Foto: sigue la de siempre hasta tener fotos reales de clase (Jaime no quiere las generadas con IA); se dejan en `images/nuevas/`.
+
+## Auditoría técnica del 22-12-2026 (informe en `AUDITORIA-WEB-2026-12.md`, raíz del repo)
+
+- **Los dos generadores están desincronizados: no los ejecutéis sin arreglarlos antes.** `scripts/traduccion-en/build_en.py` ya no reproduce `index-en.html` (deja en español los textos de «Quiénes somos», que se tradujeron a mano, y apunta las tarjetas de destino a las páginas en español); `scripts/estudiar-en-el-extranjero/build.py` se detiene (busca `.dgrid`, que ya no existe). Mientras, los cambios se hacen a mano en `index.html` **y** `index-en.html`, y en las ocho páginas de país **y** en el generador.
+- **CSS podado**: se quitaron ~865 reglas o selectores de clases que ya no existen (`styles.css` 232 → 172 KB). Se conservan `.why-*`. Para volver a podar o para comprobar que un cambio de CSS no altera nada: `scripts/auditoria-web/` (README). Comparar capturas no vale: cambian entre dos cargas iguales; `comparar_estilos.py` compara el estilo calculado de cada elemento.
+- Si una clase se construye en JS, escríbela con un prefijo concatenado (`'tiles--' + n`) o completa en el código: así la herramienta de poda la reconoce.
